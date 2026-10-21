@@ -96,11 +96,7 @@ function tutorialMarkup() {
   return `
     <div class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-body">
       <div class="tutorial-titlebar">
-        <span class="tutorial-logo" aria-hidden="true"></span>
-        <span class="tutorial-titlebar-label" aria-hidden="true">webshell</span>
-        <span class="tutorial-controls">
-          <button class="window-control close tutorial-close" type="button" data-tutorial-action="close" aria-label="Close tutorial"></button>
-        </span>
+        <button class="window-control close tutorial-close" type="button" data-tutorial-action="close" aria-label="Close tutorial"></button>
       </div>
       <div class="tutorial-main">
         <div class="tutorial-meta">
@@ -240,11 +236,6 @@ function openTutorial() {
   backdrop.addEventListener("click", onTutorialClick);
   document.addEventListener("keydown", onTutorialKeydown);
   document.documentElement.classList.add("is-tutorial-open");
-
-  // Echo the terminal's own window mark instead of duplicating the SVG.
-  const logo = document.querySelector("#bar-1 .nixos-logo");
-  const logoSlot = backdrop.querySelector(".tutorial-logo");
-  if (logo && logoSlot) logoSlot.appendChild(logo.cloneNode(true));
 
   renderTutorialStep();
 
