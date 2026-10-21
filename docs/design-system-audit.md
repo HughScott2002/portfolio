@@ -13,6 +13,73 @@ Verdict: the visual language is coherent, the system underneath is not. Two foun
 - P0-3: #10. P1: #11–#16. P2: #17–#22. Icons: #7.
 - Workflow: `docs/tokens.md`.
 
+## Reconciliation after #8 / #9
+
+Verified 2026-10-21 against commit `0900ffb`, current code, live Paper tokens,
+the Color specimen, and the exported JSX and screenshot of `13 Dark theme`.
+The findings below this section are the original baseline, not a fresh work list.
+
+### Already implemented — preserve, do not rebuild
+
+| Capability | Evidence | Status |
+|---|---|---|
+| Light, dark, and system preferences | `src/shell/theme.ts:30–79`; startup/system-change wiring in `src/main.ts:697–706` | Exists; keep runtime behavior |
+| Canonical theme values | `tokens.json:23–61`: 39 semantic colours, all with light/dark values; 26 differ | Done |
+| Dark opacity | `tokens.json:102–104`: tutorial glow `0.38` / `0.55` | Done |
+| Generated dark CSS | `scripts/build-tokens.mjs:47–81` emits `:root[data-theme="dark"]` | Done |
+| Dark parity guard | `src/css/tokens.test.ts:18–33`; generator also rejects missing dark values | Done; do not add a duplicate test |
+| Alpha and elevation | Semantic colours plus three composites in `src/css/style.css:19–29` | Code implemented; preserve recipes |
+| Light Paper sync | `scripts/sync-paper-tokens.mjs:124–145` resolves light values | Implemented, not dark-aware |
+| Interface font | `--font-interface` exists in canonical source and live Paper | Foundation portion of #14 already done; bindings still need checking |
+| 12px spacing | `--spacing-12` exists in canonical source and live Paper | Foundation portion of #12 already done |
+
+### Remaining representation gaps — #10
+
+1. **Sync ignores existing dark data.** It reads `entry.value` (or a Paper
+   override), never `entry.dark`; opacity sync also only reads `entry.value`.
+   Extend this adapter, not the site's theme implementation.
+2. **Paper dark tokens are partial and independently maintained.** Live Paper
+   has 12 `--color-dark-*` tokens: eight earlier colours plus four alpha tokens.
+   The earlier claim that only four dark tokens existed was incorrect.
+3. **Dark frame is only partly bound.** Glass, border, and command glow now use
+   Paper-only tokens (the original literal-alpha finding is stale). Text,
+   titlebar, links, banner, SVG fills, and prompt pieces still include literal
+   colours. Its GitHub icon has a black fill against the dark surface.
+4. **Dark surface representation differs from code.** Paper's dark frame uses
+   a 38%-alpha purple border; current code's `--color-surface-border` is opaque
+   purple in both themes, with a separate runtime window-border rule. Code uses
+   shared theme-aware elevation; the exported dark terminal surface has no
+   `boxShadow`. Mirror current rendered roles, not the old issue's values.
+5. **Swatch roles are misleading.** The live Color specimen has six dark
+   swatches, not seven. Its `bg` uses `#1E1E24`; current code's page fallback is
+   black with a sky image, while `--color-surface.dark` is `#1E1E24` and terminal
+   glass is black at 90% alpha. These are distinct roles, not a reason to change
+   the working page background.
+6. **Dark component coverage is partial.** The existing terminal frame is a
+   useful starting point, not a full dark counterpart for the component set.
+   Check tutorial, input/focus, and controls using the existing dark values.
+
+### Drift and boundaries
+
+- Dry sync checks 78 canonical tokens, not the total Paper token count.
+- Current dry run reports one mismatch: Paper `--color-link-hover-bg` is
+  `#FFD21E`; canonical light value resolves to `#C4A000`. No sync was applied:
+  preserve the Paper edit until its intent is confirmed.
+- #10's parity-test acceptance is already met in code; its Paper binding and
+  visual-parity acceptance remains unfinished. Reuse #10; do not file duplicate
+  work. #14 and #12 likewise need residual-work checks, not blanket reimplementation.
+- Paper edits must preserve existing layout and intentional visual decisions.
+  Prefer native theme binding if supported; otherwise derive both Paper sets
+  from the same canonical entries, never hand-maintain another dark palette.
+- This is a theme-representation reconciliation, not a new accessibility,
+  performance, or responsive audit. No new production browser captures were
+  taken; rendered site/Paper parity must be checked during the adapter work.
+
+Verification: all 20 tests across 11 files pass; production build and generated
+token drift check pass. Paper dark screenshot confirms the existing frame is
+present and editable, but its icon contrast and prompt/text spacing need targeted
+attention. No site or Paper design changes were made during this audit.
+
 ---
 
 ## P0 — foundations
