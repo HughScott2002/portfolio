@@ -15,6 +15,15 @@ import {
 import { renderPromptUi } from "./shell/prompt";
 import { runCommand, type ShellEffect } from "./shell/runner";
 import {
+  TUTORIAL_STEPS,
+  isLastTutorialStep,
+  nextTutorialStep,
+  previousTutorialStep,
+  recordTutorialVisit,
+  shouldShowTutorial,
+  tutorialStepCount,
+} from "./shell/tutorial";
+import {
   applyBrowserTheme,
   getBrowserDeviceInfo,
   getStoredThemePreference,
@@ -44,6 +53,9 @@ const PASSWORD_INPUT = document.getElementById(
 const PROMPT = document.getElementById("prompt-template");
 const ACTIVE_PROMPT = document.getElementById("active-prompt");
 let asciiFitFrame = 0;
+let tutorialDialog: HTMLElement | null = null;
+let tutorialStep = 0;
+let tutorialPreviousFocus: HTMLElement | null = null;
 
 if (PROMPT && ACTIVE_PROMPT) {
   renderPromptUi({ promptTemplate: PROMPT, activePrompt: ACTIVE_PROMPT });
@@ -78,6 +90,176 @@ function syncCommandInput() {
       `Complete command: ${USERINPUT.value}${suffix}`,
     );
   }
+}
+
+function tutorialMarkup() {
+  return `
+    <div class="tutorial-dialog">
+      <span class="tutorial-halo" aria-hidden="true"></span>
+      <div class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-body">
+        <div class="tutorial-meta">
+          <span class="tutorial-kicker">webshell</span>
+          <span class="tutorial-count" aria-hidden="true"></span>
+        </div>
+        <div class="tutorial-content" aria-live="polite">
+          <h2 class="tutorial-title" id="tutorial-title"></h2>
+          <p class="tutorial-body" id="tutorial-body"></p>
+          <div class="tutorial-demo" aria-hidden="true" hidden>
+            <span class="tutorial-demo-prompt">❯</span>
+            <span class="tutorial-demo-command command"></span>
+            <span class="tutorial-demo-cursor"></span>
+          </div>
+        </div>
+        <div class="tutorial-footer">
+          <div class="tutorial-dots" aria-hidden="true"></div>
+          <div class="tutorial-actions">
+            <button class="tutorial-button" type="button" data-tutorial-action="back">Back</button>
+            <button class="tutorial-button tutorial-button-primary" type="button" data-tutorial-action="next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderTutorialStep() {
+  const dialog = tutorialDialog;
+  if (!dialog) return;
+
+  const step = TUTORIAL_STEPS[tutorialStep];
+  const title = dialog.querySelector<HTMLElement>("#tutorial-title");
+  const body = dialog.querySelector<HTMLElement>("#tutorial-body");
+  const demo = dialog.querySelector<HTMLElement>(".tutorial-demo");
+  const demoCommand = dialog.querySelector<HTMLElement>(".tutorial-demo-command");
+  const count = dialog.querySelector<HTMLElement>(".tutorial-count");
+  const dots = dialog.querySelector<HTMLElement>(".tutorial-dots");
+  const content = dialog.querySelector<HTMLElement>(".tutorial-content");
+  const back = dialog.querySelector<HTMLButtonElement>("[data-tutorial-action='back']");
+  const next = dialog.querySelector<HTMLButtonElement>("[data-tutorial-action='next']");
+
+  if (!title || !body || !demo || !demoCommand || !count || !dots || !content || !back || !next) return;
+
+  title.textContent = step.title;
+  body.innerHTML = step.body;
+  count.textContent = `${String(tutorialStep + 1).padStart(2, "0")} / ${String(tutorialStepCount()).padStart(2, "0")}`;
+  demo.hidden = !step.command;
+  demoCommand.textContent = step.command ?? "";
+
+  back.hidden = tutorialStep === 0;
+  next.textContent = isLastTutorialStep(tutorialStep) ? "Run help" : "Next";
+
+  dots.innerHTML = TUTORIAL_STEPS.map(
+    (_, index) => `<span class="tutorial-dot${index === tutorialStep ? " is-active" : ""}"></span>`,
+  ).join("");
+
+  if (back.hidden && document.activeElement === back) next.focus({ preventScroll: true });
+
+  content.classList.remove("is-entering");
+  void content.offsetWidth;
+  content.classList.add("is-entering");
+}
+
+function onTutorialClick(event: MouseEvent) {
+  const action = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-tutorial-action]")
+    ?.dataset.tutorialAction;
+  if (!action) return;
+
+  if (action === "back") {
+    tutorialStep = previousTutorialStep(tutorialStep);
+    renderTutorialStep();
+    return;
+  }
+
+  if (action !== "next") return;
+
+  if (isLastTutorialStep(tutorialStep)) {
+    finishTutorial();
+    return;
+  }
+
+  tutorialStep = nextTutorialStep(tutorialStep);
+  renderTutorialStep();
+}
+
+function onTutorialKeydown(event: KeyboardEvent) {
+  if (!tutorialDialog) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeTutorial();
+    return;
+  }
+
+  if (event.key !== "Tab") return;
+
+  const focusable = Array.from(
+    tutorialDialog.querySelectorAll<HTMLElement>(
+      "button:not([hidden]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
+    ),
+  );
+  if (focusable.length === 0) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const active = document.activeElement;
+
+  if (event.shiftKey && (active === first || !tutorialDialog.contains(active))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function openTutorial() {
+  if (tutorialDialog) return;
+
+  tutorialStep = 0;
+  tutorialPreviousFocus = document.activeElement as HTMLElement | null;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "tutorial";
+  backdrop.className = "tutorial-backdrop";
+  backdrop.innerHTML = tutorialMarkup();
+  document.body.appendChild(backdrop);
+  tutorialDialog = backdrop;
+
+  backdrop.addEventListener("click", onTutorialClick);
+  document.addEventListener("keydown", onTutorialKeydown);
+  document.documentElement.classList.add("is-tutorial-open");
+
+  renderTutorialStep();
+
+  requestAnimationFrame(() => {
+    backdrop.classList.add("is-open");
+    backdrop
+      .querySelector<HTMLElement>(".tutorial-button-primary")
+      ?.focus({ preventScroll: true });
+  });
+}
+
+function closeTutorial() {
+  const dialog = tutorialDialog;
+  if (!dialog) return;
+
+  recordTutorialVisit(localStorage);
+  tutorialDialog = null;
+  dialog.removeEventListener("click", onTutorialClick);
+  document.removeEventListener("keydown", onTutorialKeydown);
+  document.documentElement.classList.remove("is-tutorial-open");
+  dialog.classList.remove("is-open");
+  window.setTimeout(() => dialog.remove(), 200);
+
+  const previous = tutorialPreviousFocus;
+  tutorialPreviousFocus = null;
+  (previous && document.contains(previous) ? previous : USERINPUT).focus({ preventScroll: true });
+}
+
+function finishTutorial() {
+  closeTutorial();
+  USERINPUT.value = "help";
+  enterKey();
+  USERINPUT.focus({ preventScroll: true });
 }
 
 const scrollToBottom = () => {
@@ -379,6 +561,9 @@ function handleCommandEffect(effect?: ShellEffect) {
     case "passwordPrompt":
       showPasswordPrompt();
       break;
+    case "tutorial":
+      openTutorial();
+      break;
     case "enterBareMode":
       shellMode = enterBareMode(shellMode);
       resetTerminal();
@@ -512,6 +697,12 @@ const initEventListeners = () => {
 
   writeLines(runCommand("banner", createCommandContext()).lines);
 
+  const now = Date.now();
+  if (shouldShowTutorial(localStorage, { now, dev: import.meta.env.DEV })) {
+    window.setTimeout(openTutorial, 260);
+  }
+  recordTutorialVisit(localStorage, now);
+
   USERINPUT.addEventListener("keypress", userInputHandler);
   USERINPUT.addEventListener("keydown", userInputHandler);
   USERINPUT.addEventListener("input", syncCommandInput);
@@ -526,6 +717,7 @@ const initEventListeners = () => {
   });
 
   window.addEventListener("click", () => {
+    if (tutorialDialog) return;
     USERINPUT.focus();
   });
 

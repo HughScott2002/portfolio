@@ -13,6 +13,7 @@ export type ShellEffect =
   | { type: "open"; url: string }
   | { type: "mailto"; email: string }
   | { type: "passwordPrompt" }
+  | { type: "tutorial" }
   | { type: "enterBareMode" };
 
 export type CommandRunContext = {
@@ -73,6 +74,10 @@ export function runCommand(input: string, context: CommandRunContext): CommandRu
       return { lines: context.bareMode ? ["I don't want you to break the other projects.", "<br>"] : PROJECTS };
     case "git":
       return { lines: ["Redirecting to github.com...", "<br>"], effect: { type: "open", url: context.repoLink } };
+    case "tutorial":
+      return context.bareMode
+        ? { lines: ["no tutorial. you did this.", "<br>"] }
+        : { lines: [], effect: { type: "tutorial" } };
     case "contact":
       return context.bareMode
         ? { lines: ["No email client survived.", "<br>"] }

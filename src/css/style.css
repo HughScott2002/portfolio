@@ -87,6 +87,11 @@
   --prompt-default: #6f5f42;
   --focus-ring: rgba(82, 119, 195, 0.34);
   --prompt-focus: rgba(78, 154, 6, 0.26);
+  --tutorial-accent: var(--p10k-blue);
+  --tutorial-accent-text: #ffffff;
+  --tutorial-scrim: rgba(18, 20, 28, 0.42);
+  --tutorial-demo-bg: rgba(36, 49, 63, 0.05);
+  --tutorial-hover: rgba(36, 49, 63, 0.07);
 }
 
 :root[data-theme="dark"] {
@@ -113,6 +118,11 @@
   --prompt-default: var(--p10k-gray);
   --focus-ring: rgba(126, 186, 228, 0.34);
   --prompt-focus: rgba(137, 209, 220, 0.28);
+  --tutorial-accent: var(--nixos-light-blue);
+  --tutorial-accent-text: var(--p10k-text-dark);
+  --tutorial-scrim: rgba(0, 0, 0, 0.62);
+  --tutorial-demo-bg: rgba(255, 255, 255, 0.05);
+  --tutorial-hover: rgba(255, 255, 255, 0.08);
 }
 
 @keyframes cursor-blink {
@@ -653,6 +663,236 @@ a:focus-visible {
   width: auto;
 }
 
+html.is-tutorial-open {
+  overflow: hidden;
+}
+
+.tutorial-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--tutorial-scrim);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  overscroll-behavior: contain;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-backdrop.is-open {
+  opacity: 1;
+}
+
+.tutorial-dialog {
+  position: relative;
+  width: min(420px, 100%);
+}
+
+.tutorial-halo {
+  position: absolute;
+  inset: -34px;
+  z-index: 0;
+  border-radius: 40px;
+  background: conic-gradient(
+    from 120deg,
+    var(--nixos-light-blue),
+    var(--nixos-purple),
+    var(--p10k-cyan),
+    var(--nixos-blue),
+    var(--nixos-light-blue)
+  );
+  filter: blur(46px);
+  opacity: 0.55;
+  pointer-events: none;
+  will-change: transform;
+  animation: halo-turn 16s linear infinite;
+}
+
+@keyframes halo-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.tutorial-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-md);
+  padding: clamp(20px, 4vw, 26px);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  background: var(--surface);
+  background-clip: padding-box;
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  backdrop-filter: blur(20px) saturate(1.1);
+  box-shadow:
+    0 0 0 1px var(--surface-ring),
+    0 24px 60px var(--surface-shadow-1),
+    inset 0 1px 0 var(--surface-highlight);
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-backdrop.is-open .tutorial-card {
+  opacity: 1;
+  transform: none;
+}
+
+.tutorial-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-terminal);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--prompt-default);
+}
+
+.tutorial-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.tutorial-title {
+  margin: 0 0 var(--space-sm);
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.tutorial-body {
+  max-width: 40ch;
+  color: var(--text);
+}
+
+.tutorial-content.is-entering {
+  animation: tutorial-step-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tutorial-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tutorial-demo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: 10px 14px;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--tutorial-demo-bg);
+  font-family: var(--font-terminal);
+}
+
+.tutorial-demo[hidden] {
+  display: none;
+}
+
+.tutorial-demo-prompt {
+  color: var(--command-text);
+  font-weight: 700;
+}
+
+.tutorial-demo-cursor {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.1em;
+  background: var(--cursor-color);
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+.tutorial-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.tutorial-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tutorial-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--prompt-default);
+  opacity: 0.35;
+  transition:
+    width 180ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-dot.is-active {
+  width: 18px;
+  background: var(--tutorial-accent);
+  opacity: 1;
+}
+
+.tutorial-actions {
+  display: inline-flex;
+  gap: var(--space-sm);
+}
+
+.tutorial-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition-property: background-color, filter, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-button:hover {
+  background: var(--tutorial-hover);
+}
+
+.tutorial-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tutorial-button-primary {
+  background: var(--tutorial-accent);
+  color: var(--tutorial-accent-text);
+}
+
+.tutorial-button-primary:hover {
+  background: var(--tutorial-accent);
+  filter: brightness(1.08);
+}
+
 .prompt-entry {
   margin: 0 0 var(--space-md);
 }
@@ -919,6 +1159,27 @@ a:focus-visible {
     background-image: url('/sky-background-mobile.webp');
   }
 
+  .tutorial-backdrop {
+    padding: 16px;
+  }
+
+  .tutorial-dialog {
+    width: 100%;
+  }
+
+  .tutorial-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .tutorial-title {
+    font-size: 1.125rem;
+  }
+
+  .tutorial-body {
+    font-size: 0.9375rem;
+  }
+
   :root {
     --page-pad: var(--space-sm);
     --terminal-gutter: var(--space-md);
@@ -1009,7 +1270,15 @@ a:focus-visible {
   }
 
   .terminal-line,
-  .command-input-cursor {
+  .command-input-cursor,
+  .tutorial-halo,
+  .tutorial-content.is-entering,
+  .tutorial-demo-cursor {
     animation: none;
+  }
+
+  .tutorial-card {
+    opacity: 1;
+    transform: none;
   }
 }
