@@ -92,6 +92,7 @@
   --tutorial-scrim: rgba(18, 20, 28, 0.42);
   --tutorial-demo-bg: rgba(36, 49, 63, 0.05);
   --tutorial-hover: rgba(36, 49, 63, 0.07);
+  --tutorial-glow-opacity: 0.38;
 }
 
 :root[data-theme="dark"] {
@@ -123,6 +124,7 @@
   --tutorial-scrim: rgba(0, 0, 0, 0.62);
   --tutorial-demo-bg: rgba(255, 255, 255, 0.05);
   --tutorial-hover: rgba(255, 255, 255, 0.08);
+  --tutorial-glow-opacity: 0.55;
 }
 
 @keyframes cursor-blink {
@@ -673,7 +675,10 @@ html.is-tutorial-open {
   z-index: 60;
   display: grid;
   place-items: center;
-  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  padding: max(var(--page-pad), env(safe-area-inset-top))
+    max(var(--page-pad), env(safe-area-inset-right))
+    max(var(--page-pad), env(safe-area-inset-bottom))
+    max(var(--page-pad), env(safe-area-inset-left));
   background: var(--tutorial-scrim);
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
@@ -687,52 +692,24 @@ html.is-tutorial-open {
   opacity: 1;
 }
 
-.tutorial-dialog {
-  position: relative;
-  width: min(420px, 100%);
-}
-
-.tutorial-halo {
-  position: absolute;
-  inset: -34px;
-  z-index: 0;
-  border-radius: 40px;
-  background: conic-gradient(
-    from 120deg,
-    var(--nixos-light-blue),
-    var(--nixos-purple),
-    var(--p10k-cyan),
-    var(--nixos-blue),
-    var(--nixos-light-blue)
-  );
-  filter: blur(46px);
-  opacity: 0.55;
-  pointer-events: none;
-  will-change: transform;
-  animation: halo-turn 16s linear infinite;
-}
-
-@keyframes halo-turn {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
+/* Same surface, blur, border, and shadow as the terminal window. */
 .tutorial-card {
   position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--space-md);
-  padding: clamp(20px, 4vw, 26px);
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  max-height: calc(100dvh - var(--page-pad) * 2);
+  overflow: hidden;
   border: 1px solid var(--surface-border);
-  border-radius: 20px;
+  border-radius: var(--terminal-radius);
   background: var(--surface);
-  background-clip: padding-box;
-  -webkit-backdrop-filter: blur(20px) saturate(1.1);
-  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   box-shadow:
     0 0 0 1px var(--surface-ring),
-    0 24px 60px var(--surface-shadow-1),
+    0 var(--terminal-shadow-y) var(--terminal-shadow-blur) var(--surface-shadow-1),
+    0 10px clamp(18px, 1.7vw, 24px) var(--surface-shadow-2),
     inset 0 1px 0 var(--surface-highlight);
   opacity: 0;
   transform: translateY(8px) scale(0.985);
@@ -741,15 +718,114 @@ html.is-tutorial-open {
     transform 220ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Glow layer: painted above the surface, clipped to the card, under the content. */
+.tutorial-card::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  background: conic-gradient(
+    from 140deg,
+    var(--nixos-light-blue),
+    var(--nixos-purple),
+    var(--p10k-cyan),
+    var(--nixos-blue),
+    var(--nixos-light-blue)
+  );
+  filter: blur(46px);
+  opacity: var(--tutorial-glow-opacity);
+  pointer-events: none;
+  will-change: transform;
+  -webkit-mask-image: radial-gradient(58% 58% at 50% 45%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(58% 58% at 50% 45%, #000 20%, transparent 100%);
+  animation: tutorial-glow-turn 24s linear infinite;
+}
+
+@keyframes tutorial-glow-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 .tutorial-backdrop.is-open .tutorial-card {
   opacity: 1;
   transform: none;
 }
 
+/* Terminal titlebar: NixOS mark, window title, traffic lights. */
+.tutorial-titlebar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: clamp(8px, 0.75vw, 12px);
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: var(--titlebar-height);
+  padding: 0 var(--titlebar-pad);
+  color: var(--titlebar-text);
+  font-family: var(--font-interface);
+  font-size: var(--titlebar-font-size);
+}
+
+.tutorial-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  filter: drop-shadow(0 2px 3px rgba(82, 119, 195, 0.2));
+}
+
+.tutorial-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tutorial-titlebar-label {
+  justify-self: center;
+  color: var(--titlebar-text);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tutorial-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--window-dot-gap);
+  justify-self: end;
+}
+
+.tutorial-close {
+  position: relative;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tutorial-close::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 999px;
+}
+
+.tutorial-close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.tutorial-main {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--terminal-gutter) var(--space-xl);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .tutorial-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
   font-family: var(--font-terminal);
   font-size: 0.75rem;
@@ -772,7 +848,7 @@ html.is-tutorial-open {
 }
 
 .tutorial-body {
-  max-width: 40ch;
+  max-width: 42ch;
   color: var(--text);
 }
 
@@ -826,6 +902,7 @@ html.is-tutorial-open {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
+  margin-top: var(--space-xs);
 }
 
 .tutorial-dots {
@@ -1163,13 +1240,12 @@ html.is-tutorial-open {
     padding: 16px;
   }
 
-  .tutorial-dialog {
-    width: 100%;
+  .tutorial-main {
+    padding: var(--space-md) var(--space-md) var(--space-lg);
   }
 
-  .tutorial-card {
-    padding: 20px;
-    border-radius: 18px;
+  .tutorial-close::after {
+    inset: -14px;
   }
 
   .tutorial-title {
@@ -1271,7 +1347,7 @@ html.is-tutorial-open {
 
   .terminal-line,
   .command-input-cursor,
-  .tutorial-halo,
+  .tutorial-card::before,
   .tutorial-content.is-entering,
   .tutorial-demo-cursor {
     animation: none;

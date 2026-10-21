@@ -94,11 +94,16 @@ function syncCommandInput() {
 
 function tutorialMarkup() {
   return `
-    <div class="tutorial-dialog">
-      <span class="tutorial-halo" aria-hidden="true"></span>
-      <div class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-body">
+    <div class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-body">
+      <div class="tutorial-titlebar">
+        <span class="tutorial-logo" aria-hidden="true"></span>
+        <span class="tutorial-titlebar-label" aria-hidden="true">webshell</span>
+        <span class="tutorial-controls">
+          <button class="window-control close tutorial-close" type="button" data-tutorial-action="close" aria-label="Close tutorial"></button>
+        </span>
+      </div>
+      <div class="tutorial-main">
         <div class="tutorial-meta">
-          <span class="tutorial-kicker">webshell</span>
           <span class="tutorial-count" aria-hidden="true"></span>
         </div>
         <div class="tutorial-content" aria-live="polite">
@@ -151,7 +156,10 @@ function renderTutorialStep() {
     (_, index) => `<span class="tutorial-dot${index === tutorialStep ? " is-active" : ""}"></span>`,
   ).join("");
 
-  if (back.hidden && document.activeElement === back) next.focus({ preventScroll: true });
+  const active = document.activeElement;
+  if (!active || !dialog.contains(active) || (active instanceof HTMLElement && active.hidden)) {
+    next.focus({ preventScroll: true });
+  }
 
   content.classList.remove("is-entering");
   void content.offsetWidth;
@@ -162,6 +170,11 @@ function onTutorialClick(event: MouseEvent) {
   const action = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-tutorial-action]")
     ?.dataset.tutorialAction;
   if (!action) return;
+
+  if (action === "close") {
+    closeTutorial();
+    return;
+  }
 
   if (action === "back") {
     tutorialStep = previousTutorialStep(tutorialStep);
@@ -227,6 +240,11 @@ function openTutorial() {
   backdrop.addEventListener("click", onTutorialClick);
   document.addEventListener("keydown", onTutorialKeydown);
   document.documentElement.classList.add("is-tutorial-open");
+
+  // Echo the terminal's own window mark instead of duplicating the SVG.
+  const logo = document.querySelector("#bar-1 .nixos-logo");
+  const logoSlot = backdrop.querySelector(".tutorial-logo");
+  if (logo && logoSlot) logoSlot.appendChild(logo.cloneNode(true));
 
   renderTutorialStep();
 
