@@ -1,0 +1,168 @@
+/* Generated from tokens.json by scripts/build-tokens.mjs. Do not edit. */
+
+:root {
+  /* colors */
+  --p10k-gray: #d3d7cf;
+  --p10k-blue: #3465a4;
+  --p10k-green: #4e9a06;
+  --p10k-black: #000000;
+  --p10k-cyan: #89d1dc;
+  --p10k-yellow: #c4a000;
+  --p10k-orange: #f26d50;
+  --p10k-red: #cc2222;
+  --p10k-text-dark: #000000;
+  --p10k-text-light: #e4e4e4;
+  --nixos-purple: #7e7ebf;
+  --nixos-blue: #5277c3;
+  --nixos-light-blue: #7ebae4;
+  --adwaita-light-bg: #f6f5f4;
+  --adwaita-light-surface: rgba(255, 255, 255, 0.85);
+  --adwaita-light-text: #241f31;
+  --adwaita-dark-bg: #1e1e24;
+  --adwaita-dark-surface: rgba(0, 0, 0, 0.9);
+  --adwaita-dark-text: #f6f5f4;
+  --color-bg: #000000;
+  --color-border: #dce0f1;
+  --color-border-window: var(--nixos-purple);
+  --color-transparent: rgba(0, 0, 0, 0);
+  --color-text: var(--adwaita-light-text);
+  --color-surface: #ffffff;
+  --color-glass: var(--adwaita-light-surface);
+  --color-surface-border: #7e7ebf;
+  --color-surface-ring: rgba(255, 255, 255, 0.3);
+  --color-shadow-1: rgba(36, 49, 63, 0.13);
+  --color-shadow-2: rgba(36, 49, 63, 0.06);
+  --color-control-shadow: rgba(36, 49, 63, 0.12);
+  --color-logo-shadow: rgba(82, 119, 195, 0.2);
+  --color-prompt-shadow: rgba(0, 0, 0, 0.14);
+  --color-prompt-shadow-soft: rgba(0, 0, 0, 0.06);
+  --color-cursor-ring: rgba(255, 255, 255, 0.18);
+  --color-surface-highlight: rgba(255, 255, 255, 0.86);
+  --color-titlebar-text: #3a3a3c;
+  --color-input-text: var(--adwaita-light-text);
+  --color-banner: var(--p10k-blue);
+  --color-link: var(--p10k-blue);
+  --color-link-hover-bg: var(--p10k-yellow);
+  --color-link-hover-text: var(--p10k-text-dark);
+  --color-close: #ff5f57;
+  --color-minimize: #ffbd2e;
+  --color-zoom: #28c840;
+  --color-command: #a64024;
+  --color-command-glow: rgba(242, 109, 80, 0.22);
+  --color-cursor: var(--p10k-black);
+  --color-autocomplete: #40454d;
+  --color-valid-command: var(--p10k-blue);
+  --color-prompt-default: #6f5f42;
+  --color-focus-ring: rgba(82, 119, 195, 0.34);
+  --color-prompt-focus: rgba(78, 154, 6, 0.26);
+  --color-tutorial-accent: var(--p10k-blue);
+  --color-tutorial-accent-text: #ffffff;
+  --color-tutorial-scrim: rgba(18, 20, 28, 0.42);
+  --color-tutorial-demo-bg: rgba(36, 49, 63, 0.05);
+  --color-tutorial-hover: rgba(36, 49, 63, 0.07);
+
+  /* fonts */
+  --font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-interface: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* type */
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-15: 0.9375rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-24: 1.5rem;
+  --text-32: 2rem;
+  --text-40: 2.5rem;
+
+  /* weight */
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+
+  /* tracking */
+  --tracking-tight: -0.01em;
+  --tracking-caps: 0.08em;
+
+  /* leading */
+  --leading-tight: 1.25;
+  --leading-body: 1.55;
+  --leading-ui: 1.5;
+
+  /* opacity */
+  --tutorial-glow-opacity: 0.38;
+
+  /* spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-64: 64px;
+
+  /* radius */
+  --radius-4: 4px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-999: 999px;
+
+  /* containers */
+  --container-terminal: 1280px;
+  --container-modal: 460px;
+  --container-content: 760px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* colors */
+  --color-bg: #000000;
+  --color-border: #3a3a4e;
+  --color-border-window: var(--nixos-purple);
+  --color-transparent: rgba(0, 0, 0, 0);
+  --color-text: var(--adwaita-dark-text);
+  --color-surface: #1e1e24;
+  --color-glass: var(--adwaita-dark-surface);
+  --color-surface-border: #7e7ebf;
+  --color-surface-ring: rgba(255, 255, 255, 0.08);
+  --color-shadow-1: rgba(0, 0, 0, 0.54);
+  --color-shadow-2: rgba(0, 0, 0, 0.34);
+  --color-control-shadow: rgba(36, 49, 63, 0.12);
+  --color-logo-shadow: rgba(82, 119, 195, 0.2);
+  --color-prompt-shadow: rgba(0, 0, 0, 0.14);
+  --color-prompt-shadow-soft: rgba(0, 0, 0, 0.06);
+  --color-cursor-ring: rgba(255, 255, 255, 0.18);
+  --color-surface-highlight: rgba(126, 126, 191, 0.16);
+  --color-titlebar-text: var(--p10k-text-light);
+  --color-input-text: var(--adwaita-dark-text);
+  --color-banner: var(--nixos-light-blue);
+  --color-link: var(--nixos-light-blue);
+  --color-link-hover-bg: var(--nixos-purple);
+  --color-link-hover-text: var(--p10k-text-dark);
+  --color-close: #ff5f57;
+  --color-minimize: #ffbd2e;
+  --color-zoom: #28c840;
+  --color-command: var(--nixos-light-blue);
+  --color-command-glow: rgba(52, 101, 164, 0.28);
+  --color-cursor: var(--nixos-light-blue);
+  --color-autocomplete: rgba(211, 215, 207, 0.7);
+  --color-valid-command: var(--p10k-cyan);
+  --color-prompt-default: var(--p10k-gray);
+  --color-focus-ring: rgba(126, 186, 228, 0.34);
+  --color-prompt-focus: rgba(137, 209, 220, 0.28);
+  --color-tutorial-accent: var(--nixos-light-blue);
+  --color-tutorial-accent-text: var(--p10k-text-dark);
+  --color-tutorial-scrim: rgba(0, 0, 0, 0.62);
+  --color-tutorial-demo-bg: rgba(255, 255, 255, 0.05);
+  --color-tutorial-hover: rgba(255, 255, 255, 0.08);
+
+  /* opacity */
+  --tutorial-glow-opacity: 0.55;
+}
