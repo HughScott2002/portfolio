@@ -2,24 +2,32 @@ export const TUTORIAL_STORAGE_KEY = "webshell-tutorial-seen";
 export const TUTORIAL_REFRESH_MS = 30 * 24 * 60 * 60 * 1000;
 
 export type TutorialStep = {
+  variant: "welcome" | "intro";
   title: string;
   body: string;
+  image: string;
+  imageAlt: string;
+  actionLabel: string;
   command?: string;
 };
 
 export const TUTORIAL_STEPS: TutorialStep[] = [
   {
-    title: "This site is a terminal.",
-    body: "No menus to hunt through. You type a command, and the shell answers right here in the window.",
+    variant: "welcome",
+    title: "WELCOME",
+    body: "Explore Hugh Scott's portfolio. Continue for a quick introduction to using commands.",
+    image: "/tutorial/astronaut.jpg",
+    imageAlt: "",
+    actionLabel: "GO",
   },
   {
-    title: "Type it, press Enter.",
-    body: "Every command works the same way — <span class='command'>projects</span>, <span class='command'>ex</span>, <span class='command'>contact</span>. Typing is the whole interface.",
+    variant: "intro",
+    title: "RUNS ON YOUR EVERY COMMAND",
+    body: "Your power let's you navagate this site with commands. What commands? Type `help`.",
+    image: "/tutorial/hugh-cat.png",
+    imageAlt: "Hugh Scott, illustrated as a glowing cat, with technology icons.",
+    actionLabel: "Try it!",
     command: "help",
-  },
-  {
-    title: "Start with help.",
-    body: "It lists every command, including the silly ones. Type <span class='command'>tutorial</span> to bring this back whenever you like.",
   },
 ];
 

@@ -21,7 +21,6 @@ import {
   previousTutorialStep,
   recordTutorialVisit,
   shouldShowTutorial,
-  tutorialStepCount,
 } from "./shell/tutorial";
 import {
   applyBrowserTheme,
@@ -94,29 +93,29 @@ function syncCommandInput() {
 
 function tutorialMarkup() {
   return `
-    <div class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-body">
-      <div class="tutorial-titlebar">
-        <button class="window-control close tutorial-close" type="button" data-tutorial-action="close" aria-label="Close tutorial"></button>
-      </div>
+    <div class="tutorial-card" data-variant="welcome" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-body">
+      <button class="tutorial-close" type="button" data-tutorial-action="close" aria-label="Close tutorial"></button>
       <div class="tutorial-main">
-        <div class="tutorial-meta">
-          <span class="tutorial-count" aria-hidden="true"></span>
-        </div>
+        <p class="tutorial-kicker">My name is</p>
+        <img class="tutorial-image" alt="" />
         <div class="tutorial-content" aria-live="polite">
-          <h2 class="tutorial-title" id="tutorial-title"></h2>
+          <div class="tutorial-heading">
+            <svg class="tutorial-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <h2 class="tutorial-title" id="tutorial-title"></h2>
+          </div>
           <p class="tutorial-body" id="tutorial-body"></p>
-          <div class="tutorial-demo" aria-hidden="true" hidden>
+          <div class="tutorial-demo" aria-hidden="true">
             <span class="tutorial-demo-prompt">❯</span>
-            <span class="tutorial-demo-command command"></span>
+            <span class="tutorial-demo-command"></span>
             <span class="tutorial-demo-cursor"></span>
           </div>
         </div>
         <div class="tutorial-footer">
-          <div class="tutorial-dots" aria-hidden="true"></div>
-          <div class="tutorial-actions">
-            <button class="tutorial-button" type="button" data-tutorial-action="back">Back</button>
-            <button class="tutorial-button tutorial-button-primary" type="button" data-tutorial-action="next">Next</button>
+          <div class="tutorial-pager">
+            <button class="tutorial-pager-back" type="button" data-tutorial-action="back" aria-label="Back to welcome" disabled><span class="tutorial-dot is-active"></span></button>
+            <span class="tutorial-dot" aria-hidden="true"></span>
           </div>
+          <button class="tutorial-button tutorial-button-primary" type="button" data-tutorial-action="next"><span class="tutorial-button-pill"></span></button>
         </div>
       </div>
     </div>`;
@@ -127,33 +126,61 @@ function renderTutorialStep() {
   if (!dialog) return;
 
   const step = TUTORIAL_STEPS[tutorialStep];
+  const card = dialog.querySelector<HTMLElement>(".tutorial-card");
+  const image = dialog.querySelector<HTMLImageElement>(".tutorial-image");
   const title = dialog.querySelector<HTMLElement>("#tutorial-title");
   const body = dialog.querySelector<HTMLElement>("#tutorial-body");
   const demo = dialog.querySelector<HTMLElement>(".tutorial-demo");
-  const demoCommand = dialog.querySelector<HTMLElement>(".tutorial-demo-command");
-  const count = dialog.querySelector<HTMLElement>(".tutorial-count");
-  const dots = dialog.querySelector<HTMLElement>(".tutorial-dots");
+  const demoCommand = dialog.querySelector<HTMLElement>(
+    ".tutorial-demo-command",
+  );
+  const dots = dialog.querySelectorAll<HTMLElement>(".tutorial-dot");
   const content = dialog.querySelector<HTMLElement>(".tutorial-content");
-  const back = dialog.querySelector<HTMLButtonElement>("[data-tutorial-action='back']");
-  const next = dialog.querySelector<HTMLButtonElement>("[data-tutorial-action='next']");
+  const back = dialog.querySelector<HTMLButtonElement>(
+    "[data-tutorial-action='back']",
+  );
+  const next = dialog.querySelector<HTMLButtonElement>(
+    "[data-tutorial-action='next']",
+  );
+  const pill = dialog.querySelector<HTMLElement>(".tutorial-button-pill");
 
-  if (!title || !body || !demo || !demoCommand || !count || !dots || !content || !back || !next) return;
+  if (
+    !card ||
+    !image ||
+    !title ||
+    !body ||
+    !demo ||
+    !demoCommand ||
+    !content ||
+    !back ||
+    !next ||
+    !pill
+  )
+    return;
 
+  card.dataset.variant = step.variant;
+  image.src = step.image;
+  image.alt = step.imageAlt;
   title.textContent = step.title;
   body.innerHTML = step.body;
-  count.textContent = `${String(tutorialStep + 1).padStart(2, "0")} / ${String(tutorialStepCount()).padStart(2, "0")}`;
   demo.hidden = !step.command;
   demoCommand.textContent = step.command ?? "";
+  pill.textContent = step.actionLabel;
 
-  back.hidden = tutorialStep === 0;
-  next.textContent = isLastTutorialStep(tutorialStep) ? "Run help" : "Next";
-
-  dots.innerHTML = TUTORIAL_STEPS.map(
-    (_, index) => `<span class="tutorial-dot${index === tutorialStep ? " is-active" : ""}"></span>`,
-  ).join("");
+  back.disabled = step.variant === "welcome";
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("is-active", index === tutorialStep);
+  });
 
   const active = document.activeElement;
-  if (!active || !dialog.contains(active) || (active instanceof HTMLElement && active.hidden)) {
+  if (
+    !active ||
+    !dialog.contains(active) ||
+    (active instanceof HTMLElement &&
+      (active.hidden ||
+        active.closest("[hidden]") !== null ||
+        (active as HTMLButtonElement).disabled))
+  ) {
     next.focus({ preventScroll: true });
   }
 
@@ -163,8 +190,9 @@ function renderTutorialStep() {
 }
 
 function onTutorialClick(event: MouseEvent) {
-  const action = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-tutorial-action]")
-    ?.dataset.tutorialAction;
+  const action = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+    "[data-tutorial-action]",
+  )?.dataset.tutorialAction;
   if (!action) return;
 
   if (action === "close") {
@@ -202,7 +230,7 @@ function onTutorialKeydown(event: KeyboardEvent) {
 
   const focusable = Array.from(
     tutorialDialog.querySelectorAll<HTMLElement>(
-      "button:not([hidden]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
+      "button:not([hidden]):not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
     ),
   );
   if (focusable.length === 0) return;
@@ -211,7 +239,10 @@ function onTutorialKeydown(event: KeyboardEvent) {
   const last = focusable[focusable.length - 1];
   const active = document.activeElement;
 
-  if (event.shiftKey && (active === first || !tutorialDialog.contains(active))) {
+  if (
+    event.shiftKey &&
+    (active === first || !tutorialDialog.contains(active))
+  ) {
     event.preventDefault();
     last.focus();
   } else if (!event.shiftKey && active === last) {
@@ -261,7 +292,9 @@ function closeTutorial() {
 
   const previous = tutorialPreviousFocus;
   tutorialPreviousFocus = null;
-  (previous && document.contains(previous) ? previous : USERINPUT).focus({ preventScroll: true });
+  (previous && document.contains(previous) ? previous : USERINPUT).focus({
+    preventScroll: true,
+  });
 }
 
 function finishTutorial() {
@@ -414,9 +447,14 @@ function userInputHandler(e: KeyboardEvent) {
       break;
     case "Tab":
       if (
-        !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey &&
+        !e.isComposing &&
+        !e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
         !shellMode.isPasswordInput &&
-        COMMAND_INPUT_SUGGESTION && !COMMAND_INPUT_SUGGESTION.hidden &&
+        COMMAND_INPUT_SUGGESTION &&
+        !COMMAND_INPUT_SUGGESTION.hidden &&
         autocompleteSuffix(USERINPUT.value)
       ) {
         completeCommand();
@@ -425,7 +463,11 @@ function userInputHandler(e: KeyboardEvent) {
       break;
     case "ArrowRight":
       if (
-        !e.isComposing && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey &&
+        !e.isComposing &&
+        !e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
         !shellMode.isPasswordInput &&
         USERINPUT.selectionStart === USERINPUT.value.length &&
         USERINPUT.selectionEnd === USERINPUT.value.length &&
@@ -597,7 +639,10 @@ function commandHandler(input: string) {
   }
 }
 
-function writeLines(message: string[], options: { delayMs?: number; scrollToStart?: boolean } = {}) {
+function writeLines(
+  message: string[],
+  options: { delayMs?: number; scrollToStart?: boolean } = {},
+) {
   if (!mutWriteLines) return;
   let firstLine: HTMLElement | null = null;
 

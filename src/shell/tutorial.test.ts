@@ -12,11 +12,32 @@ import {
 } from "./tutorial";
 
 describe("tutorial steps", () => {
-  it("teaches the terminal, then a command, then help", () => {
-    expect(TUTORIAL_STEPS).toHaveLength(3);
-    expect(TUTORIAL_STEPS[0].title).toContain("terminal");
-    expect(TUTORIAL_STEPS[1].command).toBe("help");
-    expect(TUTORIAL_STEPS[2].body).toContain("tutorial");
+  it("opens with a welcome card that continues to the introduction", () => {
+    expect(TUTORIAL_STEPS).toHaveLength(2);
+    expect(TUTORIAL_STEPS[0]).toMatchObject({
+      variant: "welcome",
+      title: "WELCOME",
+      actionLabel: "GO",
+      image: "/tutorial/astronaut.jpg",
+      imageAlt: "",
+    });
+    expect(TUTORIAL_STEPS[0].body).toContain("Explore Hugh Scott's portfolio");
+  });
+
+  it("ends with the cat introduction that runs help", () => {
+    const intro = TUTORIAL_STEPS[1];
+
+    expect(intro).toMatchObject({
+      variant: "intro",
+      title: "RUNS ON YOUR EVERY COMMAND",
+      actionLabel: "Try it!",
+      image: "/tutorial/hugh-cat.png",
+      command: "help",
+    });
+    expect(intro.imageAlt).toContain("cat");
+    expect(intro.body).toBe(
+      "Your power let's you navagate this site with commands. What commands? Type `help`.",
+    );
   });
 
   it("stops at the first and last step", () => {
