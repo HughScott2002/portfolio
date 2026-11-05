@@ -1,118 +1,67 @@
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("./font/BodoniModa-Bold-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --font-body: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-terminal: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-  --font-interface: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 40px;
-  font-family: var(--font-body);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-400);
   font-variant-ligatures: none;
-  --page-pad: clamp(12px, 2.5vw, 32px);
+
+  --page-pad: clamp(var(--spacing-12), 2.5vw, var(--spacing-32));
   --shell-vertical-inset: calc(var(--page-pad) * 2);
-  --terminal-width: 1280px;
-  --terminal-font-size: 1rem;
-  --terminal-line-height: 1.55;
-  --terminal-gutter: clamp(16px, 3vw, 40px);
-  --terminal-top-gap: var(--space-xl);
-  --terminal-radius: clamp(14px, 1.25vw, 24px);
+  --terminal-width: var(--container-terminal);
+  --terminal-font-size: var(--text-16);
+  --terminal-line-height: var(--leading-body);
+  --terminal-gutter: clamp(var(--spacing-16), 3vw, var(--spacing-40));
+  --terminal-top-gap: var(--spacing-32);
+  --terminal-radius: clamp(var(--radius-14), 1.25vw, var(--radius-24));
   --terminal-shadow-y: clamp(14px, 1.65vw, 28px);
   --terminal-shadow-blur: clamp(32px, 4vw, 70px);
+  --elevation-window:
+    0 0 0 1px var(--color-surface-ring),
+    0 var(--terminal-shadow-y) var(--terminal-shadow-blur) var(--color-shadow-1),
+    0 10px clamp(18px, 1.7vw, 24px) var(--color-shadow-2),
+    inset 0 1px 0 var(--color-surface-highlight);
+  --elevation-control:
+    inset 0 0 0 1px var(--color-control-shadow),
+    0 1px 1px var(--color-control-shadow);
+  --elevation-prompt:
+    inset 0 -1px 0 var(--color-prompt-shadow),
+    0 1px 1px var(--color-prompt-shadow-soft);
   --titlebar-height: 44px;
-  --titlebar-pad: var(--space-md);
-  --titlebar-font-size: 0.875rem;
+  --titlebar-pad: var(--spacing-16);
+  --titlebar-font-size: var(--text-14);
   --window-dot-size: clamp(12px, 0.8vw, 14px);
   --window-dot-gap: clamp(6px, 0.45vw, 9px);
   --logo-size: clamp(22px, 1.5vw, 30px);
-  --prompt-font-size: 0.875rem;
-  --prompt-corner-width: 24px;
+  --prompt-font-size: var(--text-14);
+  --prompt-corner-width: var(--spacing-24);
   --prompt-segment-height: 28px;
   --prompt-segment-half: 14px;
-  --prompt-segment-arrow: 12px;
-  --prompt-segment-radius: clamp(7px, 0.55vw, 10px);
-  --prompt-block-pad-start: 12px;
-  --prompt-block-pad-end: 8px;
+  --prompt-segment-arrow: var(--spacing-12);
+  --prompt-segment-radius: clamp(7px, 0.55vw, var(--radius-10));
+  --prompt-block-pad-start: var(--spacing-12);
+  --prompt-block-pad-end: var(--spacing-8);
   --ascii-min-font-size: 4px;
-  --ascii-max-font-size: 16px;
+  --ascii-max-font-size: var(--text-16);
   --ascii-fluid-font-size: clamp(var(--ascii-min-font-size), 1.65vw, var(--ascii-max-font-size));
   --ascii-font-size: var(--ascii-fit-size, var(--ascii-fluid-font-size));
   --ascii-inline-bleed: 0px;
   --ascii-horizontal-scale: 1;
-  --banner-row-gap: var(--space-lg);
+  --banner-row-gap: var(--spacing-24);
   --banner-link-font-size: var(--terminal-font-size);
-  --command-help-gap: var(--space-xl);
-  --p10k-gray: #d3d7cf;
-  --p10k-blue: #3465a4;
-  --p10k-green: #4e9a06;
-  --p10k-black: #000000;
-  --p10k-cyan: #89d1dc;
-  --p10k-yellow: #c4a000;
-  --p10k-orange: #f26d50;
-  --p10k-red: #cc2222;
-  --p10k-text-dark: #000000;
-  --p10k-text-light: #e4e4e4;
-  --nixos-purple: #7e7ebf;
-  --nixos-blue: #5277c3;
-  --nixos-light-blue: #7ebae4;
-  --adwaita-light-bg: #f6f5f4;
-  --adwaita-light-surface: rgba(255, 255, 255, 0.85);
-  --adwaita-light-text: #241f31;
-  --adwaita-dark-bg: #1e1e24;
-  --adwaita-dark-surface: rgba(0, 0, 0, 0.9);
-  --adwaita-dark-text: #f6f5f4;
-  --bg: #000000;
-  --border: var(--nixos-purple);
-  --text: var(--adwaita-light-text);
-  --surface: var(--adwaita-light-surface);
-  --surface-border: rgba(82, 119, 195, 0.22);
-  --surface-ring: rgba(255, 255, 255, 0.3);
-  --surface-shadow-1: rgba(36, 49, 63, 0.13);
-  --surface-shadow-2: rgba(36, 49, 63, 0.06);
-  --surface-highlight: rgba(255, 255, 255, 0.86);
-  --titlebar-text: #3a3a3c;
-  --input-text: var(--adwaita-light-text);
-  --banner: var(--p10k-blue);
-  --link: var(--p10k-blue);
-  --link-highlight-bg: var(--p10k-yellow);
-  --link-highlight-text: var(--p10k-text-dark);
-  --command-text: #a64024;
-  --command-glow: rgba(242, 109, 80, 0.22);
-  --cursor-color: var(--p10k-black);
-  --autocomplete-text: #40454d;
-  --valid-command-text: var(--p10k-blue);
-  --prompt-default: #6f5f42;
-  --focus-ring: rgba(82, 119, 195, 0.34);
-  --prompt-focus: rgba(78, 154, 6, 0.26);
+  --command-help-gap: var(--spacing-32);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --border: var(--nixos-purple);
-  --text: var(--adwaita-dark-text);
-  --surface: var(--adwaita-dark-surface);
-  --surface-border: rgba(126, 126, 191, 0.38);
-  --surface-ring: rgba(255, 255, 255, 0.08);
-  --surface-shadow-1: rgba(0, 0, 0, 0.54);
-  --surface-shadow-2: rgba(0, 0, 0, 0.34);
-  --surface-highlight: rgba(126, 126, 191, 0.16);
-  --titlebar-text: var(--p10k-text-light);
-  --input-text: var(--adwaita-dark-text);
-  --banner: var(--nixos-light-blue);
-  --link: var(--nixos-light-blue);
-  --link-highlight-bg: var(--nixos-purple);
-  --link-highlight-text: var(--p10k-text-dark);
-  --command-text: var(--nixos-light-blue);
-  --command-glow: rgba(52, 101, 164, 0.28);
-  --cursor-color: var(--nixos-light-blue);
-  --autocomplete-text: rgba(211, 215, 207, 0.7);
-  --valid-command-text: var(--p10k-cyan);
-  --prompt-default: var(--p10k-gray);
-  --focus-ring: rgba(126, 186, 228, 0.34);
-  --prompt-focus: rgba(137, 209, 220, 0.28);
 }
 
 @keyframes cursor-blink {
@@ -141,8 +90,8 @@
 
 html,
 body {
-  color: var(--text);
-  background-color: var(--bg);
+  color: var(--color-text);
+  background-color: var(--color-bg);
   height: 100%;
   font-size: var(--terminal-font-size);
   display: block;
@@ -160,7 +109,7 @@ body {
   padding: var(--page-pad);
   box-sizing: border-box;
   font-weight: 400;
-  background: var(--bg);
+  background: var(--color-bg);
   background-image: url('/sky-background.webp');
   background-size: cover;
   background-position: center;
@@ -189,15 +138,11 @@ main {
   margin: 0 auto;
   /* Reserve the title bar so its translucent surface is painted only once. */
   padding-top: var(--titlebar-height);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--color-surface-border);
   border-radius: var(--terminal-radius);
-  background: var(--surface);
+  background: var(--color-glass);
   background-clip: content-box;
-  box-shadow:
-    0 0 0 1px var(--surface-ring),
-    0 var(--terminal-shadow-y) var(--terminal-shadow-blur) var(--surface-shadow-1),
-    0 10px clamp(18px, 1.7vw, 24px) var(--surface-shadow-2),
-    inset 0 1px 0 var(--surface-highlight);
+  box-shadow: var(--elevation-window);
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
@@ -229,14 +174,14 @@ p {
 }
 
 .terminal-line:has(> br:only-child) {
-  height: var(--space-lg);
+  height: var(--spacing-24);
   line-height: 0;
 }
 
 .terminal-row-label {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--spacing-8);
   white-space: nowrap;
   font-weight: 500;
 }
@@ -263,7 +208,7 @@ p {
 .terminal-detail-row {
   display: grid;
   grid-template-columns: minmax(0, var(--detail-label-width)) minmax(0, 1fr);
-  column-gap: var(--space-lg);
+  column-gap: var(--spacing-24);
   align-items: baseline;
   max-width: 76ch;
 }
@@ -282,21 +227,21 @@ p {
 }
 
 .terminal-line:has(> .terminal-detail-row) {
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--spacing-8);
 }
 
 .whoami-intro {
   display: block;
-  margin-block: var(--space-lg) var(--space-md);
+  margin-block: var(--spacing-24) var(--spacing-16);
 }
 
 .terminal-line:has(> .whoami-intro) {
-  scroll-margin-top: calc(var(--titlebar-height) + var(--space-md));
+  scroll-margin-top: calc(var(--titlebar-height) + var(--spacing-16));
 }
 
 .whoami-name {
   display: block;
-  font-size: 1.5rem;
+  font-size: var(--text-24);
   font-weight: 600;
   line-height: 1.25;
   text-wrap: balance;
@@ -304,7 +249,7 @@ p {
 
 .whoami-role {
   display: block;
-  margin-top: var(--space-xs);
+  margin-top: var(--spacing-4);
 }
 
 .whoami-copy,
@@ -319,27 +264,27 @@ p {
 
 .whoami-section-title {
   display: block;
-  margin-block: var(--space-lg) var(--space-xs);
+  margin-block: var(--spacing-24) var(--spacing-4);
   font-weight: 600;
 }
 
 .whoami-browser-intro {
   display: block;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--spacing-16);
 }
 
 .command,
 .keys,
 .terminal-metric-value {
-  font-family: var(--font-terminal);
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-15);
 }
 
 .banner-contact-list {
   display: inline-grid;
   grid-template-columns: max-content minmax(0, max-content);
   column-gap: var(--banner-row-gap);
-  row-gap: var(--space-xs);
+  row-gap: var(--spacing-4);
   align-items: center;
   max-width: 100%;
 }
@@ -392,7 +337,7 @@ p {
 
 .banner-contact-list.is-stacked {
   grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-sm);
+  row-gap: var(--spacing-8);
 }
 
 .banner-contact-list.is-stacked .banner-row {
@@ -423,7 +368,7 @@ p {
   display: inline-grid;
   grid-template-columns: max-content minmax(0, 1fr);
   column-gap: var(--command-help-gap);
-  row-gap: var(--space-sm);
+  row-gap: var(--spacing-8);
   max-width: 100%;
 }
 
@@ -470,8 +415,8 @@ div {
   width: max-content;
   max-width: none;
   line-height: 1.12 !important;
-  color: var(--banner);
-  font-family: var(--font-terminal);
+  color: var(--color-banner);
+  font-family: var(--font-mono);
   font-size: var(--ascii-font-size);
   font-weight: 600;
   white-space: pre;
@@ -485,7 +430,7 @@ main.is-measuring-ascii .ascii-art {
 }
 
 input {
-  font-family: var(--font-terminal);
+  font-family: var(--font-mono);
   font-weight: inherit;
   line-height: inherit;
   font-variant-ligatures: none;
@@ -495,16 +440,16 @@ input {
   resize: none;
   outline: none;
   font-size: var(--terminal-font-size);
-  color: var(--input-text);
-  caret-color: var(--command-text);
+  color: var(--color-input-text);
+  caret-color: var(--color-command);
   width: 100%;
   background: transparent !important;
 }
 
 a {
-  color: var(--link);
+  color: var(--color-link);
   overflow-wrap: anywhere;
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   text-decoration: none;
   transition-property: color, background-color, box-shadow;
   transition-duration: 140ms;
@@ -513,19 +458,19 @@ a {
 
 a:hover,
 a:focus-visible {
-  background-color: var(--link-highlight-bg);
-  color: var(--link-highlight-text);
+  background-color: var(--color-link-hover-bg);
+  color: var(--color-link-hover-text);
 }
 
 a:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
 .banner-link {
   display: inline-flex;
   align-items: center;
-  min-height: var(--space-xl);
+  min-height: var(--spacing-32);
   padding-block: 0;
   box-sizing: border-box;
   touch-action: manipulation;
@@ -548,7 +493,7 @@ a:focus-visible {
   top: calc(var(--titlebar-height) * -1);
   z-index: 2;
   margin-top: calc(var(--titlebar-height) * -1);
-  background: var(--surface);
+  background: var(--color-glass);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -561,7 +506,7 @@ a:focus-visible {
   column-gap: clamp(8px, 0.75vw, 12px);
   align-items: center;
   min-height: var(--titlebar-height);
-  color: var(--titlebar-text);
+  color: var(--color-titlebar-text);
   letter-spacing: 0;
   line-height: 1;
   padding: 0 var(--titlebar-pad);
@@ -579,22 +524,20 @@ a:focus-visible {
   display: block;
   width: var(--window-dot-size);
   height: var(--window-dot-size);
-  border-radius: 999px;
-  box-shadow:
-    inset 0 0 0 1px rgba(36, 49, 63, 0.12),
-    0 1px 1px rgba(36, 49, 63, 0.12);
+  border-radius: var(--radius-999);
+  box-shadow: var(--elevation-control);
 }
 
 .window-control.close {
-  background: #ff5f57;
+  background: var(--color-close);
 }
 
 .window-control.minimize {
-  background: #ffbd2e;
+  background: var(--color-minimize);
 }
 
 .window-control.zoom {
-  background: #28c840;
+  background: var(--color-zoom);
 }
 
 .nixos-logo {
@@ -605,7 +548,7 @@ a:focus-visible {
   height: var(--logo-size);
   grid-area: logo;
   justify-self: start;
-  filter: drop-shadow(0 2px 3px rgba(82, 119, 195, 0.2));
+  filter: drop-shadow(0 2px 3px var(--color-logo-shadow));
 }
 
 .nixos-logo svg {
@@ -617,7 +560,7 @@ a:focus-visible {
 .window-title {
   grid-area: title;
   justify-self: center;
-  color: var(--titlebar-text);
+  color: var(--color-titlebar-text);
   font-family: var(--font-interface);
   font-size: var(--titlebar-font-size);
   font-weight: 500;
@@ -648,18 +591,450 @@ a:focus-visible {
 
 #input-line {
   margin: 0 var(--terminal-gutter);
-  padding-bottom: var(--space-xl);
+  padding-bottom: var(--spacing-32);
   overflow-x: hidden;
   width: auto;
 }
 
+html.is-tutorial-open {
+  overflow: hidden;
+}
+
+/* Tutorial: two cards ported from Paper. Local values stay scoped here. */
+.tutorial-backdrop {
+  --tutorial-surface-2: hsl(45 22.2% 96.5%);
+  --tutorial-display-font: "Bodoni Moda", Didot, Georgia, "Times New Roman", serif;
+  --tutorial-go-text: var(--p10k-blue);
+  --tutorial-demo-prompt: hsl(247 47.3% 52.4%);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  overflow-y: auto;
+  padding: max(var(--page-pad), env(safe-area-inset-top))
+    max(var(--page-pad), env(safe-area-inset-right))
+    max(var(--page-pad), env(safe-area-inset-bottom))
+    max(var(--page-pad), env(safe-area-inset-left));
+  background: var(--color-tutorial-scrim);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] .tutorial-backdrop {
+  --tutorial-surface-2: var(--color-surface);
+  --tutorial-demo-prompt: var(--color-command);
+}
+
+.tutorial-backdrop.is-open {
+  opacity: 1;
+}
+
+.tutorial-card,
+.tutorial-card * {
+  box-sizing: border-box;
+}
+
+.tutorial-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: min(341px, 100%);
+  min-height: 427px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-glass);
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-card[data-variant="welcome"] {
+  background: hsl(0 0% 0%);
+}
+
+.tutorial-card[data-variant="intro"] {
+  background: var(--tutorial-surface-2);
+}
+
+.tutorial-backdrop.is-open .tutorial-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* Close dot at top 20/right 20 with a 44px transparent target. */
+.tutorial-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-999);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tutorial-close::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: var(--radius-999);
+  background: var(--color-close);
+}
+
+.tutorial-close:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.tutorial-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tutorial-kicker {
+  margin: 0;
+  color: var(--color-text);
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 25px;
+  text-align: center;
+}
+
+.tutorial-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 301 / 188.125;
+  margin: 0;
+  border-radius: 11px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tutorial-content {
+  margin-top: 12px;
+}
+
+.tutorial-card[data-variant="intro"] .tutorial-content {
+  margin-bottom: 4px;
+}
+
+.tutorial-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-link);
+}
+
+.tutorial-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.tutorial-title {
+  margin: 0;
+  color: var(--color-link);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22.857px;
+  text-wrap: balance;
+}
+
+.tutorial-body {
+  margin: 4px 0 0;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Welcome: photograph fills the card, WELCOME sits at top 33. */
+.tutorial-card[data-variant="welcome"] .tutorial-main {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-kicker {
+  display: none;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-content {
+  margin: 0;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-heading {
+  position: absolute;
+  top: 26px;
+  left: 20px;
+  right: 20px;
+  display: block;
+  color: hsl(0 0% 100%);
+  text-align: center;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-icon {
+  display: none;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-title {
+  color: hsl(0 0% 100%);
+  font-family: var(--tutorial-display-font);
+  font-size: min(52px, 14vw);
+  font-weight: 700;
+  line-height: 72px;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* The welcome description is announced, not shown. */
+.tutorial-card[data-variant="welcome"] .tutorial-body {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-demo {
+  display: none;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-footer {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  margin: 0;
+}
+
+.tutorial-content.is-entering {
+  animation: tutorial-step-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tutorial-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tutorial-demo {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  margin-top: 8px;
+  padding-inline: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-tutorial-demo-bg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.tutorial-demo[hidden] {
+  display: none;
+}
+
+.tutorial-demo-prompt {
+  color: var(--tutorial-demo-prompt);
+}
+
+.tutorial-demo-command {
+  color: var(--color-text);
+}
+
+.tutorial-demo-cursor {
+  display: inline-block;
+  width: 9px;
+  height: 16px;
+  background: var(--color-text);
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+.tutorial-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  margin-top: auto;
+}
+
+.tutorial-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The first mark doubles as Back; its 44px hit area is invisible. */
+.tutorial-pager-back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tutorial-pager-back::before {
+  content: "";
+  position: absolute;
+  inset: -19px;
+}
+
+.tutorial-pager-back:focus-visible {
+  border-radius: var(--radius-999);
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+}
+
+.tutorial-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-999);
+  background: var(--color-text);
+  opacity: 0.35;
+  transition:
+    width 180ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-dot.is-active {
+  width: 18px;
+  background: var(--nixos-blue);
+  opacity: 1;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-dot {
+  background: hsl(0 0% 100%);
+}
+
+.tutorial-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-999);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition-property: filter, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tutorial-button:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.tutorial-button-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* GO: white 46x28 pill with source blue text, 44px tall target. */
+.tutorial-card[data-variant="welcome"] .tutorial-button {
+  margin-block: -8px;
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-button-pill {
+  width: 46px;
+  height: 28px;
+  border-radius: 18px;
+  background: hsl(0 0% 100%);
+  color: var(--tutorial-go-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* Try it!: source 70x30 blue pill, 44px tall target. */
+.tutorial-card[data-variant="intro"] .tutorial-button {
+  margin-block: -7px;
+}
+
+.tutorial-card[data-variant="intro"] .tutorial-button-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-999);
+  background: var(--color-tutorial-accent);
+  color: var(--color-tutorial-accent-text);
+  font-family: var(--font-interface);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.tutorial-card[data-variant="intro"] .tutorial-button:hover .tutorial-button-pill {
+  filter: brightness(1.08);
+}
+
+.tutorial-card[data-variant="welcome"] .tutorial-button:hover .tutorial-button-pill {
+  filter: brightness(0.94);
+}
+
 .prompt-entry {
-  margin: 0 0 var(--space-md);
+  margin: 0 0 var(--spacing-16);
 }
 
 .shell-prompt {
-  font-family: var(--font-terminal);
-  color: var(--prompt-default);
+  font-family: var(--font-mono);
+  color: var(--color-prompt-default);
   font-size: var(--prompt-font-size);
   line-height: 1.5;
 }
@@ -672,17 +1047,17 @@ a:focus-visible {
 }
 
 .prompt-line-top {
-  gap: var(--space-sm);
+  gap: var(--spacing-8);
 }
 
 .prompt-line-bottom {
-  gap: var(--space-sm);
+  gap: var(--spacing-8);
   flex-wrap: wrap;
   font-size: var(--terminal-font-size);
 }
 
 .prompt-corner {
-  color: var(--prompt-default);
+  color: var(--color-prompt-default);
   font-weight: 600;
   width: var(--prompt-corner-width);
   flex: 0 0 var(--prompt-corner-width);
@@ -712,9 +1087,7 @@ a:focus-visible {
   line-height: 1;
   white-space: nowrap;
   margin-right: var(--prompt-segment-arrow);
-  box-shadow:
-    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
-    0 1px 1px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--elevation-prompt);
   transition-property: background-color, color, box-shadow, filter;
   transition-duration: 160ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
@@ -772,7 +1145,7 @@ a:focus-visible {
 }
 
 .prompt-chevron {
-  color: var(--command-text);
+  color: var(--color-command);
   font-weight: 700;
   transition-property: color, text-shadow, transform;
   transition-duration: 140ms;
@@ -790,7 +1163,7 @@ a:focus-visible {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 44px;
-  color: var(--input-text);
+  color: var(--color-input-text);
 }
 
 .command-input-mirror {
@@ -801,7 +1174,7 @@ a:focus-visible {
 }
 
 .command-input-mirror.is-valid-command {
-  color: var(--valid-command-text);
+  color: var(--color-valid-command);
   font-weight: 400;
 }
 
@@ -811,7 +1184,7 @@ a:focus-visible {
   height: 1.2em;
   margin-left: 1px;
   margin-right: -0.72em;
-  background: var(--cursor-color);
+  background: var(--color-cursor);
   transform: translateY(0.16em);
   animation: cursor-blink 1s steps(1, end) infinite;
   transition-property: background-color, box-shadow, transform;
@@ -827,11 +1200,11 @@ a:focus-visible {
   margin-block: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-4);
   background: transparent;
   font: inherit;
   text-align: left;
-  color: var(--autocomplete-text);
+  color: var(--color-autocomplete);
   font-weight: 400;
   overflow: hidden;
   white-space: pre;
@@ -844,7 +1217,7 @@ a:focus-visible {
 }
 
 .command-input-suggestion:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
@@ -865,8 +1238,8 @@ a:focus-visible {
 }
 
 .command {
-  text-shadow: 0 0 0.45em var(--command-glow);
-  color: var(--command-text);
+  text-shadow: 0 0 0.45em var(--color-command-glow);
+  color: var(--color-command);
 }
 
 :root[data-theme="dark"] a,
@@ -879,7 +1252,7 @@ a:focus-visible {
 }
 
 .keys {
-  color: var(--banner);
+  color: var(--color-banner);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -891,7 +1264,7 @@ a:focus-visible {
 
 #input-line:focus-within .prompt-chevron {
   color: var(--p10k-green);
-  text-shadow: 0 0 0.7em var(--prompt-focus);
+  text-shadow: 0 0 0.7em var(--color-prompt-focus);
 }
 
 :root[data-theme="dark"] #input-line:focus-within .prompt-chevron {
@@ -899,7 +1272,7 @@ a:focus-visible {
 }
 
 #input-line:focus-within .command-input-cursor {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 0 0.8em var(--command-glow);
+  box-shadow: 0 0 0 1px var(--color-cursor-ring), 0 0 0.8em var(--color-command-glow);
   transform: translateY(0.16em) scale(1.02);
 }
 
@@ -910,7 +1283,7 @@ a:focus-visible {
 @media (max-width: 560px), (pointer: coarse) {
   .banner-link {
     min-height: 44px;
-    padding-block: var(--space-xs);
+    padding-block: var(--spacing-4);
   }
 }
 
@@ -919,21 +1292,28 @@ a:focus-visible {
     background-image: url('/sky-background-mobile.webp');
   }
 
+  .tutorial-backdrop {
+    padding: max(var(--spacing-16), env(safe-area-inset-top))
+      max(var(--spacing-16), env(safe-area-inset-right))
+      max(var(--spacing-16), env(safe-area-inset-bottom))
+      max(var(--spacing-16), env(safe-area-inset-left));
+  }
+
   :root {
-    --page-pad: var(--space-sm);
-    --terminal-gutter: var(--space-md);
-    --terminal-top-gap: var(--space-lg);
-    --terminal-radius: clamp(10px, 3vw, 14px);
+    --page-pad: var(--spacing-8);
+    --terminal-gutter: var(--spacing-16);
+    --terminal-top-gap: var(--spacing-24);
+    --terminal-radius: clamp(var(--radius-10), 3vw, var(--radius-14));
     --prompt-font-size: 0.8125rem;
-    --prompt-segment-height: 24px;
-    --prompt-segment-half: 12px;
-    --prompt-segment-arrow: 8px;
-    --prompt-block-pad-start: 8px;
+    --prompt-segment-height: var(--spacing-24);
+    --prompt-segment-half: var(--spacing-12);
+    --prompt-segment-arrow: var(--spacing-8);
+    --prompt-block-pad-start: var(--spacing-8);
     --prompt-block-pad-end: 6px;
     --prompt-corner-width: 18px;
     --ascii-inline-bleed: 0px;
-    --banner-row-gap: 12px;
-    --command-help-gap: var(--space-md);
+    --banner-row-gap: var(--spacing-12);
+    --command-help-gap: var(--spacing-16);
   }
 
   .prompt-line-top {
@@ -942,7 +1322,7 @@ a:focus-visible {
 
   .prompt-segments {
     flex-wrap: wrap;
-    row-gap: 4px;
+    row-gap: var(--spacing-4);
   }
 
   .prompt-path {
@@ -968,11 +1348,11 @@ a:focus-visible {
 
   .terminal-detail-row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-xs);
+    row-gap: var(--spacing-4);
   }
 
   .terminal-line:has(> .terminal-detail-row) {
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--spacing-16);
   }
 }
 
@@ -1009,7 +1389,14 @@ a:focus-visible {
   }
 
   .terminal-line,
-  .command-input-cursor {
+  .command-input-cursor,
+  .tutorial-content.is-entering,
+  .tutorial-demo-cursor {
     animation: none;
+  }
+
+  .tutorial-card {
+    opacity: 1;
+    transform: none;
   }
 }

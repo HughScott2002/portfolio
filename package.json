@@ -5,11 +5,15 @@
   "type": "module",
   "packageManager": "bun@1.3.3",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "tsc && vite build",
+    "dev": "node scripts/build-tokens.mjs && vite --host 0.0.0.0",
+    "build": "node scripts/build-tokens.mjs --check && tsc && vite build",
     "test": "vitest run",
     "preview": "vite preview",
-    "start": "bun run dev"
+    "start": "bun run dev",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "tokens:paper": "node scripts/sync-paper-tokens.mjs",
+    "tokens:sync": "node scripts/build-tokens.mjs && node scripts/sync-paper-tokens.mjs"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",

@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "fileId": "01M5FR54E0729H8ATH9J80M8QN",
+  "pageId": "p-1-0",
+  "ownership": "Paper masters; previews are derived. No local component overrides or code sync.",
+  "refresh": "Read live masters and comments first. Match each mapped node's styles, text and ordered children. Stop on unmapped structural changes or unsupported property removal. Never write masters during refresh.",
+  "masters": {
+    "projects": { "artboard": "4-0", "body": "2V-0", "count": "3B-0" },
+    "experience": { "artboard": "5-0", "body": "3E-0", "count": "3R-0" },
+    "input-states": { "artboard": "UZ-0", "suggestion-chip": "3HP-0", "link-states": "3I1-0" },
+    "command-hints": { "artboard": "4NH-0", "body": "4PU-0", "rows": ["4PV-0", "4Q1-0", "4Q9-0", "4QD-0"] },
+    "contact-links": { "artboard": "4SM-0", "body": "4SP-0", "rows": ["4SR-0", "4ST-0", "4SV-0", "4SX-0"] },
+    "banner": { "artboard": "3-0", "body": "4C7-0", "dependencies": ["contact-links", "command-hints"] }
+  },
+  "bannerComposition": {
+    "contact-links": {
+      "4SP-0": "4T9-0",
+      "4SR-0": "4U3-0", "4ST-0": "4TW-0", "4SV-0": "4TP-0", "4SX-0": "4TA-0",
+      "4CS-0": "4TE-0", "4T5-0": "4TC-0", "4D4-0": "4TB-0", "4D3-0": "4TD-0",
+      "4CT-0": "4TF-0", "4CU-0": "4TO-0", "4CV-0": "4TN-0", "4CW-0": "4TM-0",
+      "4CX-0": "4TL-0", "4CY-0": "4TK-0", "4CZ-0": "4TJ-0", "4D0-0": "4TI-0",
+      "4D1-0": "4TH-0", "4D2-0": "4TG-0", "4CN-0": "4TT-0", "4T3-0": "4TR-0",
+      "4CR-0": "4TQ-0", "4CQ-0": "4TS-0", "4CO-0": "4TU-0", "4CP-0": "4TV-0",
+      "4CI-0": "4U0-0", "4T1-0": "4TY-0", "4CM-0": "4TX-0", "4CL-0": "4TZ-0",
+      "4CJ-0": "4U1-0", "4CK-0": "4U2-0", "4CC-0": "4U7-0", "4SZ-0": "4U5-0",
+      "4CH-0": "4U4-0", "4CG-0": "4U6-0", "4CD-0": "4U8-0", "4CE-0": "4UA-0",
+      "4CF-0": "4U9-0"
+    },
+    "command-hints": {
+      "4PU-0": "4UB-0",
+      "4PV-0": "4UU-0", "4Q1-0": "4UM-0", "4Q9-0": "4UI-0", "4QD-0": "4UC-0",
+      "4QE-0": "4UH-0", "4QF-0": "4UG-0", "4QG-0": "4UF-0", "4QH-0": "4UD-0",
+      "4QI-0": "4UE-0", "4QA-0": "4UL-0", "4QB-0": "4UK-0", "4QC-0": "4UJ-0",
+      "4Q2-0": "4UT-0", "4Q3-0": "4US-0", "4Q4-0": "4UR-0", "4Q5-0": "4UQ-0",
+      "4Q6-0": "4UP-0", "4Q7-0": "4UO-0", "4Q8-0": "4UN-0", "4PW-0": "4UZ-0",
+      "4PX-0": "4UY-0", "4PY-0": "4UX-0", "4PZ-0": "4UW-0", "4Q0-0": "4UV-0"
+    },
+    "archive": { "node": "4T7-0", "policy": "Hidden legacy hint fragments; not authoritative. Excluded from Banner component." }
+  },
+  "previewOrder": ["A", "B", "C"],
+  "previewArtboards": ["4E2-0", "4E1-0", "4E0-0"],
+  "screens": {
+    "policy": "Screen artboards compose master copies. Their layout overrides (width, wrap, stacking) are viewport adaptation, not new components. Refresh from masters; keep overrides.",
+    "artboards": [
+      { "id": "K7-0", "name": "Desktop 1440", "page": "p-4-0", "window": "3NW-0", "content": "4VK-0", "titlebar": "4V0-0", "banner": "4VO-0", "prompt": "4XK-0" },
+      { "id": "2P7-0", "name": "Phone 390", "page": "p-4-0", "window": "3QA-0", "content": "4VM-0", "titlebar": "4VA-0", "banner": "4YF-0", "prompt": "50B-0" }
+    ],
+    "sources": { "titlebar": "E-0", "banner": "4C7-0", "prompt": "4PT-0", "contact-links": "4SP-0", "command-hints": "4PU-0" }
+  },
+  "drafts": {
+    "color-controls-2026-10-23": {
+      "pageId": "p-9-0",
+      "status": "Unapproved; user controls promotion and retirement. Never refresh as masters.",
+      "tokenPrefix": "--color-draft-",
+      "artboards": {
+        "colors": "69T-0", "interactions": "69R-0", "terminal": "69S-0",
+        "welcome-a": "6EW-0", "welcome-b": "6F9-0", "welcome-b-dark": "6O4-0",
+        "mobile-welcome-b-dark": "6PC-0",
+        "mobile-terminal-320": "6I7-0", "mobile-controls-320": "6I8-0", "mobile-welcome-320": "6I9-0"
+      },
+      "previews": [
+        { "source": "4PT-0", "copy": "6E1-0", "role": "prompt" },
+        { "source": "3GP-0", "copy": "6GL-0", "role": "help-light" },
+        { "source": "3GP-0", "copy": "6HA-0", "role": "help-dark" },
+        { "source": "5YF-0", "copy": "6EW-0", "role": "welcome-a" },
+        { "source": "5O5-0", "copy": "6F9-0", "role": "welcome-b" },
+        { "source": "5YI-0", "copy": "6I3-0", "role": "welcome-a-close-target" },
+        { "source": "5YI-0", "copy": "6I5-0", "role": "welcome-b-close-target" },
+        { "source": "6E1-0", "copy": "6IG-0", "role": "mobile-prompt" },
+        { "source": "6GL-0", "copy": "6JB-0", "role": "mobile-help" },
+        { "source": "6EW-0", "copy": "6K0-0", "role": "mobile-welcome-a" },
+        { "source": "6F9-0", "copy": "6KF-0", "role": "mobile-welcome-b" },
+        { "source": "6F9-0", "copy": "6O4-0", "role": "welcome-b-dark" },
+        { "source": "6KF-0", "copy": "6PC-0", "role": "mobile-welcome-b-dark" }
+      ],
+      "stateOrder": ["default", "hover", "focus", "pressed", "disabled"],
+      "controls": {
+        "link": { "source": "1O-0", "copies": ["6CS-0", "6CV-0", "6CY-0", "6D1-0", "6D4-0"] },
+        "primary": { "source": "5VM-0", "copies": ["6D7-0", "6D9-0", "6DB-0", "6DD-0", "6DF-0"] },
+        "inverse": { "source": "5VK-0", "copies": ["6DH-0", "6DJ-0", "6DL-0", "6DN-0", "6DP-0"] },
+        "close": { "source": "5YI-0", "copies": ["6DR-0", "6DT-0", "6DV-0", "6DX-0", "6DZ-0"] }
+      },
+      "mobileControls": {
+        "link": ["6MF-0", "6MQ-0", "6N1-0", "6NC-0", "6NN-0"],
+        "primary": ["6MI-0", "6MT-0", "6N4-0", "6NF-0", "6NQ-0"],
+        "close": ["6MK-0", "6MV-0", "6N6-0", "6NH-0", "6NS-0"]
+      },
+      "linkHighlights": {
+        "desktop": ["6QK-0", "6QM-0", "6QO-0", "6QQ-0", "6QS-0"],
+        "mobile": ["6QU-0", "6QW-0", "6QY-0", "6R0-0", "6R2-0"],
+        "height": "20px", "padding": "1px 2px",
+        "target": "Existing link roots remain transparent 112px by 44px targets. Highlight and focus ring surround text only."
+      },
+      "terminalBackground": {
+        "imageSource": "public/sky-background.webp",
+        "light": "--color-draft-terminal-light-glass",
+        "dark": "--color-draft-terminal-dark-glass",
+        "blur": "8px"
+      },
+      "welcomeBackgrounds": {
+        "light": { "layers": ["6GE-0", "6LM-0"], "token": "--color-draft-terminal-light-glass" },
+        "dark": { "layers": ["6PB-0", "6QJ-0"], "token": "--color-draft-terminal-dark-glass" },
+        "blur": "8px"
+      },
+      "mobilePolicy": "320px component boards; 16px gutters; prompt retains identity/path, hides device/system; Help stacks copied rows. No application behavior changes."
+    }
+  },
+  "layerMap": {
+    "2V-0": ["4JA-0", "4KF-0", "4LK-0"],
+    "2W-0": ["4JN-0", "4KS-0", "4LX-0"],
+    "2X-0": ["4JP-0", "4KU-0", "4LZ-0"],
+    "2Y-0": ["4JO-0", "4KT-0", "4LY-0"],
+    "2Z-0": ["4JK-0", "4KP-0", "4LU-0"],
+    "30-0": ["4JM-0", "4KR-0", "4LW-0"],
+    "31-0": ["4JL-0", "4KQ-0", "4LV-0"],
+    "32-0": ["4JH-0", "4KM-0", "4LR-0"],
+    "33-0": ["4JJ-0", "4KO-0", "4LT-0"],
+    "34-0": ["4JI-0", "4KN-0", "4LS-0"],
+    "35-0": ["4JE-0", "4KJ-0", "4LO-0"],
+    "36-0": ["4JG-0", "4KL-0", "4LQ-0"],
+    "37-0": ["4JF-0", "4KK-0", "4LP-0"],
+    "38-0": ["4JB-0", "4KG-0", "4LL-0"],
+    "39-0": ["4JD-0", "4KI-0", "4LN-0"],
+    "3A-0": ["4JC-0", "4KH-0", "4LM-0"],
+    "3B-0": ["4JQ-0", "4KV-0", "4M0-0"],
+    "3E-0": ["4JR-0", "4KW-0", "4M1-0"],
+    "3F-0": ["4K1-0", "4L6-0", "4MB-0"],
+    "3G-0": ["4K3-0", "4L8-0", "4MD-0"],
+    "3H-0": ["4K2-0", "4L7-0", "4MC-0"],
+    "3I-0": ["4JY-0", "4L3-0", "4M8-0"],
+    "3J-0": ["4K0-0", "4L5-0", "4MA-0"],
+    "3K-0": ["4JZ-0", "4L4-0", "4M9-0"],
+    "3L-0": ["4JV-0", "4L0-0", "4M5-0"],
+    "3M-0": ["4JX-0", "4L2-0", "4M7-0"],
+    "3N-0": ["4JW-0", "4L1-0", "4M6-0"],
+    "3O-0": ["4JS-0", "4KX-0", "4M2-0"],
+    "3P-0": ["4JU-0", "4KZ-0", "4M4-0"],
+    "3Q-0": ["4JT-0", "4KY-0", "4M3-0"],
+    "3R-0": ["4K4-0", "4L9-0", "4ME-0"],
+    "3HP-0": ["4K5-0", "4LA-0", "4MF-0"],
+    "3HQ-0": ["4KA-0", "4LF-0", "4MK-0"],
+    "4DS-0": ["4K7-0", "4LC-0", "4MH-0"],
+    "3HT-0": ["4K6-0", "4LB-0", "4MG-0"],
+    "3HR-0": ["4K9-0", "4LE-0", "4MJ-0"],
+    "3HS-0": ["4K8-0", "4LD-0", "4MI-0"],
+    "3I1-0": ["4KB-0", "4LG-0", "4ML-0"],
+    "3I2-0": ["4KE-0", "4LJ-0", "4MO-0"],
+    "3I3-0": ["4KC-0", "4LH-0", "4MM-0"],
+    "3I4-0": ["4KD-0", "4LI-0", "4MN-0"]
+  },
+  "retiredDrafts": {
+    "policy": "Hidden, not deleted; non-authoritative. Do not refresh or promote without user approval.",
+    "A": ["4FA-0", "4FQ-0", "4FU-0", "4GA-0", "4GQ-0", "4GU-0", "4H6-0", "4HO-0"],
+    "B": ["4F6-0", "4FI-0", "4FY-0", "4GE-0", "4GM-0", "4GY-0", "4HC-0", "4HU-0"],
+    "C": ["4FE-0", "4FM-0", "4G2-0", "4G6-0", "4GI-0", "4H2-0", "4HI-0", "4I0-0"]
+  }
+}

@@ -19,6 +19,7 @@ export const COMMAND_HELP: CommandHelpEntry[] = [
   { names: ["whoami"], display: "'whoami'", help: "About Hugh + your browser details." },
   { names: ["contact"], display: "'contact'", help: "Start an email." },
   { names: ["projects"], display: "'projects'", help: "Browse selected projects." },
+  { names: ["tutorial"], display: "'tutorial'", help: "Replay the intro." },
   // { names: ["sudo"], display: "'sudo'", help: "?" },
 ];
 
@@ -32,6 +33,7 @@ const AUTOCOMPLETE_ORDER = [
   "whoami",
   "git",
   "banner",
+  "tutorial",
   "clear",
   "dark",
   "light",
