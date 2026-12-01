@@ -794,6 +794,17 @@ const initEventListeners = () => {
     if (autocompleteSuffix(USERINPUT.value)) completeCommand();
   });
 
+  // A drag that travelled is a scroll, not a request to type; only a still tap
+  // summons the keyboard.
+  let pressOrigin: { x: number; y: number } | null = null;
+  window.addEventListener(
+    "pointerdown",
+    (event) => {
+      pressOrigin = { x: event.clientX, y: event.clientY };
+    },
+    { passive: true },
+  );
+
   window.addEventListener("click", (event) => {
     if (tutorialDialog || !(event.target instanceof Element) || event.target.closest("#tutorial")) return;
     const launcher = event.target.closest<HTMLButtonElement>("[data-open-tour]");
@@ -802,9 +813,16 @@ const initEventListeners = () => {
       openTutorial(launcher);
       return;
     }
-    // On touch, the input takes focus only when the visitor taps it, so a tap
-    // meant for scrolling never summons the keyboard.
-    if (hasCoarsePointer()) return;
+
+    const origin = pressOrigin;
+    pressOrigin = null;
+    if (
+      origin &&
+      Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 12
+    ) {
+      return;
+    }
+
     USERINPUT.focus();
   });
 
