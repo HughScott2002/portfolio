@@ -104,6 +104,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   padding: var(--page-pad);
@@ -117,13 +119,24 @@ body {
   overflow-x: hidden;
 }
 
-:root[data-theme="dark"] body {
-  background-image: url('/wallpaper-night.webp');
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/wallpaper-night.webp') center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 1;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body {
-    background-image: url('/wallpaper-night.webp');
+  :root:not([data-theme="light"]) body::before {
+    opacity: 1;
   }
 }
 
@@ -1302,7 +1315,7 @@ html.is-tutorial-open {
     background-image: url('/wallpaper-day-mobile.webp');
   }
 
-  :root[data-theme="dark"] body {
+  body::before {
     background-image: url('/wallpaper-night-mobile.webp');
   }
 
@@ -1367,12 +1380,6 @@ html.is-tutorial-open {
 
   .terminal-line:has(> .terminal-detail-row) {
     margin-bottom: var(--spacing-16);
-  }
-}
-
-@media (max-width: 560px) and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body {
-    background-image: url('/wallpaper-night-mobile.webp');
   }
 }
 
