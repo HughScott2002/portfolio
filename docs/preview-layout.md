@@ -72,9 +72,7 @@ truncation.
 
 ## Still open
 
-The image itself. `public/og.png` is still the old 1448x1184 screenshot. It must be replaced with a
-1200x630 art that follows the crop rule above, and `og:image:width` / `og:image:height` /
-`og:image:alt` updated in the same change.
+After deployment, refresh the platform caches and check the new MacTahoe card in WhatsApp and Telegram.
 
 ## Deployment notes (verified 2026-10-21)
 
