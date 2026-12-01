@@ -11,7 +11,7 @@ const deviceArtwork = {
 
 function deviceBadge(label: ReturnType<typeof getDeviceLabel>) {
   if (label === "Web") return label;
-  return `<img src="/os/${deviceArtwork[label]}" height="22" alt="${label}" title="${label}">`;
+  return `<img src="/os/${deviceArtwork[label]}" height="20" alt="${label}" title="${label}">`;
 }
 
 function nixosLogoHtml(extraClass = "") {
