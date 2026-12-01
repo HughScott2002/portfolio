@@ -1,6 +1,7 @@
 # Tutorial asset sources
 
-Original bytes, no conversion, crop or recompression.
+The records below describe the unchanged originals. The welcome cards serve
+`astronaut.webp` (800×1427) and `hugh-cat.webp` (1211×681) derived from them.
 
 ## Images
 

@@ -18,7 +18,7 @@ describe("tutorial steps", () => {
       variant: "welcome",
       title: "WELCOME",
       actionLabel: "GO",
-      image: "/tutorial/astronaut.jpg",
+      image: "/tutorial/astronaut.webp",
       imageAlt: "",
     });
     expect(TUTORIAL_STEPS[0].body).toContain("Explore Hugh Scott's portfolio");
@@ -31,7 +31,7 @@ describe("tutorial steps", () => {
       variant: "intro",
       title: "RUNS ON YOUR EVERY COMMAND",
       actionLabel: "Try it!",
-      image: "/tutorial/hugh-cat.png",
+      image: "/tutorial/hugh-cat.webp",
       command: "help",
     });
     expect(intro.imageAlt).toContain("cat");
