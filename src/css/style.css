@@ -101,6 +101,8 @@ html {
   overflow: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Rubber-band scrolling pulls the sticky titlebar away from the terminal. */
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -117,6 +119,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
 }
 
 body::before {
@@ -168,6 +171,7 @@ main {
   box-shadow: var(--elevation-window);
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-backdrop-filter: blur(18px) saturate(1.35);
