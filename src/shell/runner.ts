@@ -11,6 +11,7 @@ export type ShellEffect =
   | { type: "clear" }
   | { type: "theme"; preference: ThemePreference }
   | { type: "open"; url: string }
+  | { type: "download"; url: string; filename: string }
   | { type: "mailto"; email: string }
   | { type: "passwordPrompt" }
   | { type: "tutorial" }
@@ -74,6 +75,17 @@ export function runCommand(input: string, context: CommandRunContext): CommandRu
       return { lines: context.bareMode ? ["I don't want you to break the other projects.", "<br>"] : PROJECTS };
     case "git":
       return { lines: ["Redirecting to github.com...", "<br>"], effect: { type: "open", url: context.repoLink } };
+    case "cv":
+      return context.bareMode
+        ? { lines: ["Your browser kept the PDF. Nothing else survived.", "<br>"] }
+        : {
+            lines: ["Downloading Hugh-Scott-Resume.pdf...", "<br>"],
+            effect: {
+              type: "download",
+              url: "/Hugh-Scott-Resume.pdf",
+              filename: "Hugh-Scott-Resume.pdf",
+            },
+          };
     case "tutorial":
       return context.bareMode
         ? { lines: ["no tutorial. you did this.", "<br>"] }

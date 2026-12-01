@@ -37,6 +37,14 @@ describe("command runner", () => {
       lines: ["Redirecting to github.com...", "<br>"],
       effect: { type: "open", url: context.repoLink },
     });
+    expect(runCommand("cv", context)).toEqual({
+      lines: ["Downloading Hugh-Scott-Resume.pdf...", "<br>"],
+      effect: {
+        type: "download",
+        url: "/Hugh-Scott-Resume.pdf",
+        filename: "Hugh-Scott-Resume.pdf",
+      },
+    });
     expect(runCommand("whatever", { ...context, bareMode: true }).lines).toEqual(["type 'help'", "<br>"]);
   });
 });

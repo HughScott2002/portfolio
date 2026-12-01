@@ -18,7 +18,7 @@ function metricValue(value: string) {
 
 export const createWhoami = (info: DeviceInfo): string[] => {
   return [
-    "<span class='whoami-intro'><span class='whoami-name' role='heading' aria-level='2'>Hugh Scott</span><span class='whoami-role'>Software Engineer · Mandeville, Jamaica</span></span>",
+    "<span class='whoami-intro'><span class='whoami-name' role='heading' aria-level='2'>Hugh Scott</span><span class='whoami-role'>Software Engineer · Kingston, Jamaica</span></span>",
     "<span class='whoami-copy'>I build polished interfaces, backend services, and AI tools.</span>",
     "<span class='whoami-section-title' role='heading' aria-level='3'>Core skills</span>",
     "<span class='whoami-skills'>TypeScript · Go · Rust · Full-stack engineering · AI tooling · Technical operations</span>",

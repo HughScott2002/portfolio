@@ -6,8 +6,10 @@ describe("command registry", () => {
     expect(listCommandNames()).toContain("dark");
     expect(listCommandNames()).toContain("system");
     expect(listCommandNames()).toContain("git");
+    expect(listCommandNames()).toContain("cv");
     expect(listCommandNames()).not.toContain("repo");
     expect(autocompleteCommand("ex")).toBe("ex");
+    expect(autocompleteCommand("c")).toBe("cv");
     expect(autocompleteCommand("gi")).toBe("git");
     expect(listCommandNames()).not.toContain("experience");
     expect(listCommandNames()).not.toContain("about");

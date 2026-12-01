@@ -7,7 +7,7 @@ const createExperience = () : string[] => {
   experience.push("<br>");
 
   command.experience.forEach((ele) => {
-    experience.push(row(commandToken(ele[0]), `${ele[2]} - ${ele[1]}`, "13rem"));
+    experience.push(row(commandToken(ele[0]), `${ele[2]} - ${ele[1]}`, "16rem"));
   });
 
   experience.push("<br>");

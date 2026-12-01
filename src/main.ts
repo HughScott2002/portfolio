@@ -604,6 +604,16 @@ function handleCommandEffect(effect?: ShellEffect) {
         window.open(effect.url, "_blank");
       }, 500);
       break;
+    case "download": {
+      const downloadLink = document.createElement("a");
+      downloadLink.href = effect.url;
+      downloadLink.download = effect.filename;
+      downloadLink.rel = "noopener";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      break;
+    }
     case "mailto":
       setTimeout(() => {
         window.location.href = `mailto:${effect.email}`;

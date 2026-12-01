@@ -4,6 +4,7 @@ import { asciiBlock, bannerContactList, bannerLink, bannerRow, commandHint, comm
 export const BANNER_HINTS = [
   commandHint(`${commandToken("'help'")} or ${commandToken("'ls'")}`, " for a list of all available commands."),
   commandHint(`${commandToken("'dark'")}, ${commandToken("'light'")}, or ${commandToken("'system'")}`, " to change the theme."),
+  commandHint(commandToken("'cv'"), " to download my resume."),
   commandHint(commandToken("'contact'"), " to start an email."),
   commandHint(commandToken("'git'"), ` to view my GitHub or click ${link("here", command.repoLink)}`),
 ];

@@ -17,6 +17,7 @@ export const COMMAND_HELP: CommandHelpEntry[] = [
   { names: ["banner"], display: "'banner'", help: "Display the banner." },
 
   { names: ["whoami"], display: "'whoami'", help: "About Hugh + your browser details." },
+  { names: ["cv"], display: "'cv'", help: "Download my resume (PDF)." },
   { names: ["contact"], display: "'contact'", help: "Start an email." },
   { names: ["projects"], display: "'projects'", help: "Browse selected projects." },
   { names: ["tutorial"], display: "'tutorial'", help: "Replay the intro." },
@@ -28,6 +29,7 @@ const AUTOCOMPLETE_ORDER = [
   "ls",
 
   "ex",
+  "cv",
   "contact",
   "projects",
   "whoami",
