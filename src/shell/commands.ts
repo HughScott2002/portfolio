@@ -69,9 +69,10 @@ export function createHelpLines(): TerminalLine[] {
     "<br>",
     commandHelpList(COMMAND_HELP.map((entry) => commandHelpRow(commandToken(entry.display), entry.help))),
     "<br>",
-    "Press <span class='keys'>[Tab]</span> or <span class='keys'>[→]</span>, or tap the suggestion to autocomplete.",
-    "Press <span class='keys'>[Esc]</span> to clear the input line.",
-    "Press <span class='keys'>[↑][↓]</span> to scroll through your history of commands.",
+    // Keyboard shortcuts are hidden on touch devices; see .hint-keys in style.css.
+    "<span class='hint-keys'>Press <span class='keys'>[Tab]</span> or <span class='keys'>[→]</span>, or tap the suggestion to autocomplete.</span>",
+    "<span class='hint-keys'>Press <span class='keys'>[Esc]</span> to clear the input line.</span>",
+    "<span class='hint-keys'>Press <span class='keys'>[↑][↓]</span> to scroll through your history of commands.</span>",
     "<br>",
   ];
 }

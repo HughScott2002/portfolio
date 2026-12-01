@@ -307,6 +307,9 @@ function finishTutorial(command: string) {
   USERINPUT.focus({ preventScroll: true });
 }
 
+const hasCoarsePointer = () =>
+  window.matchMedia("(pointer: coarse)").matches;
+
 const scrollToBottom = () => {
   const MAIN = document.getElementById("main");
   if (!MAIN) return;
@@ -654,7 +657,7 @@ function commandHandler(input: string) {
 
 function writeLines(
   message: string[],
-  options: { delayMs?: number; scrollToStart?: boolean } = {},
+  options: { delayMs?: number; scrollToStart?: boolean; scroll?: boolean } = {},
 ) {
   if (!mutWriteLines) return;
   let firstLine: HTMLElement | null = null;
@@ -668,6 +671,7 @@ function writeLines(
       queueAsciiFit();
     },
     scrollToBottom: () => {
+      if (options.scroll === false) return;
       if (options.scrollToStart && firstLine) {
         firstLine.scrollIntoView({ block: "start" });
       } else {
@@ -762,12 +766,25 @@ const initEventListeners = () => {
       }
     });
 
-  writeLines(runCommand("banner", createCommandContext()).lines);
+  writeLines(runCommand("banner", createCommandContext()).lines, {
+    // Touch devices start at the top so the ASCII signature is the first paint
+    // instead of the tail of the hint block.
+    scroll: !hasCoarsePointer(),
+  });
 
   USERINPUT.addEventListener("keypress", userInputHandler);
   USERINPUT.addEventListener("keydown", userInputHandler);
   USERINPUT.addEventListener("input", syncCommandInput);
   PASSWORD_INPUT.addEventListener("keypress", userInputHandler);
+
+  // Touch keyboards shrink the viewport after focus, so pull the prompt back
+  // into view whenever the input gains focus or the visual viewport resizes.
+  const keepPromptVisible = () => {
+    if (!hasCoarsePointer() || document.activeElement !== USERINPUT) return;
+    scrollToBottom();
+  };
+  USERINPUT.addEventListener("focus", () => requestAnimationFrame(keepPromptVisible));
+  window.visualViewport?.addEventListener("resize", keepPromptVisible);
 
   COMMAND_INPUT_SUGGESTION?.addEventListener("pointerdown", (event) => {
     // Keep the input focused so tapping a suggestion keeps the mobile keyboard open.
@@ -785,6 +802,9 @@ const initEventListeners = () => {
       openTutorial(launcher);
       return;
     }
+    // On touch, the input takes focus only when the visitor taps it, so a tap
+    // meant for scrolling never summons the keyboard.
+    if (hasCoarsePointer()) return;
     USERINPUT.focus();
   });
 

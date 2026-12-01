@@ -1399,6 +1399,23 @@ html.is-tutorial-open {
   }
 }
 
+/* Touch devices: no physical keys, so key hints are dead weight and the prompt
+   gives up its logo to stay on one row. */
+@media (pointer: coarse) {
+  .terminal-line:has(> .hint-keys:only-child),
+  .hint-keys {
+    display: none;
+  }
+
+  .prompt-logo-block {
+    display: none;
+  }
+
+  .prompt-user {
+    border-radius: var(--prompt-segment-radius) 0 0 var(--prompt-segment-radius);
+  }
+}
+
 @media (max-width: 380px) {
   .window-title {
     max-width: 38vw;
