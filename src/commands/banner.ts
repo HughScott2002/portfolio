@@ -1,13 +1,17 @@
 import command from '../../config.json' assert {type: 'json'};
 import { asciiBlock, bannerContactList, bannerLink, bannerRow, commandHint, commandToken, link, rowLabel } from '../shell/format';
 
+// Key-driven hints are meaningless on a touch keyboard, so CSS hides them on
+// coarse pointers. The tour button stays as the touch entry point.
+const keyHint = (html: string) => `<span class='hint-keys'>${html}</span>`;
+
 export const BANNER_HINTS = [
   "<button type='button' class='tour-launcher' data-open-tour>Take a quick tour</button>",
-  commandHint(`${commandToken("'help'")} or ${commandToken("'ls'")}`, " for a list of all available commands."),
-  commandHint(`${commandToken("'dark'")}, ${commandToken("'light'")}, or ${commandToken("'system'")}`, " to change the theme."),
-  commandHint(commandToken("'cv'"), " to download my resume."),
-  commandHint(commandToken("'contact'"), " to start an email."),
-  commandHint(commandToken("'git'"), ` to view my GitHub or click ${link("here", command.repoLink)}`),
+  keyHint(commandHint(`${commandToken("'help'")} or ${commandToken("'ls'")}`, " for a list of all available commands.")),
+  keyHint(commandHint(`${commandToken("'dark'")}, ${commandToken("'light'")}, or ${commandToken("'system'")}`, " to change the theme.")),
+  keyHint(commandHint(commandToken("'cv'"), " to download my resume.")),
+  keyHint(commandHint(commandToken("'contact'"), " to start an email.")),
+  keyHint(commandHint(commandToken("'git'"), ` to view my GitHub or click ${link("here", command.repoLink)}`)),
 ];
 
 const createBanner = (): string[] => {
