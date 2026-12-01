@@ -16,12 +16,12 @@
   --nixos-blue: #5277c3;
   --nixos-light-blue: #7ebae4;
   --adwaita-light-bg: #f6f5f4;
-  --adwaita-light-surface: rgba(255, 255, 255, 0.85);
+  --adwaita-light-surface: rgba(255, 255, 255, 0.82);
   --adwaita-light-text: #241f31;
   --adwaita-dark-bg: #1e1e24;
-  --adwaita-dark-surface: rgba(0, 0, 0, 0.9);
+  --adwaita-dark-surface: rgba(8, 12, 24, 0.80);
   --adwaita-dark-text: #f6f5f4;
-  --color-bg: #000000;
+  --color-bg: #b6d8f2;
   --color-border: #dce0f1;
   --color-border-window: var(--nixos-purple);
   --color-transparent: rgba(0, 0, 0, 0);
@@ -123,7 +123,7 @@
   color-scheme: dark;
 
   /* colors */
-  --color-bg: #000000;
+  --color-bg: #091b64;
   --color-border: #3a3a4e;
   --color-border-window: var(--nixos-purple);
   --color-transparent: rgba(0, 0, 0, 0);
