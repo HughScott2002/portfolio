@@ -1000,6 +1000,10 @@ html.is-tutorial-open {
 }
 
 .tutorial-button:focus-visible {
+  outline: none;
+}
+
+.tutorial-button:focus-visible:not(:hover) .tutorial-button-pill {
   outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
