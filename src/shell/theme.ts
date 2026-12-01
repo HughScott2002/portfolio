@@ -51,9 +51,7 @@ export function applyThemePreference(
   options: {
     root: DatasetTarget;
     storage?: Pick<Storage, "setItem">;
-    promptDeviceElements: Iterable<TextTarget>;
     promptThemeElements: Iterable<TextTarget>;
-    deviceLabel: string;
     prefersDark: boolean;
     persist?: boolean;
   },
@@ -63,10 +61,6 @@ export function applyThemePreference(
     options.prefersDark,
   );
   options.root.dataset.theme = resolvedTheme;
-
-  for (const element of options.promptDeviceElements) {
-    element.textContent = options.deviceLabel;
-  }
 
   for (const element of options.promptThemeElements) {
     element.textContent = themePreference;
@@ -86,30 +80,27 @@ export function getSystemTheme() {
 }
 
 function getPlatformDeviceLabel(platform: string) {
-  if (/iphone|ipad|ipod|ios/.test(platform)) return "ios";
-  if (platform.includes("android")) return "android";
-  if (platform.includes("mac")) return "mac";
-  if (platform.includes("win")) return "win";
-  if (platform.includes("linux")) return "lin";
+  if (/iphone|ipad|ipod|ios/.test(platform)) return "iOS";
+  if (platform.includes("android")) return "Android";
+  if (platform.includes("mac")) return "macOS";
+  if (platform.includes("win")) return "Windows";
+  if (platform.includes("linux")) return "Linux";
   return "";
 }
 
 export function getDeviceLabel(
   nav: Navigator & { userAgentData?: { platform?: string } } = navigator,
 ) {
-  const platform =
-    `${nav.userAgentData?.platform || nav.platform || ""}`.toLowerCase();
+  const hinted = getPlatformDeviceLabel((nav.userAgentData?.platform || "").toLowerCase());
+  if (hinted) return hinted;
+  const platform = (nav.platform || "").toLowerCase();
   const userAgent = nav.userAgent.toLowerCase();
   const platformLabel = getPlatformDeviceLabel(platform);
 
-  if (platformLabel) return platformLabel;
-  if (userAgent.includes("android")) return "android";
-  if (/iphone|ipad|ipod/.test(userAgent)) return "ios";
-  if (userAgent.includes("macintosh") || userAgent.includes("mac os x"))
-    return "mac";
-  if (userAgent.includes("windows")) return "win";
-  if (userAgent.includes("linux")) return "lin";
-  return "web";
+  if (userAgent.includes("android")) return "Android";
+  if (/iphone|ipad|ipod/.test(userAgent) || (platform === "macintel" && nav.maxTouchPoints > 1))
+    return "iOS";
+  return platformLabel || getPlatformDeviceLabel(userAgent) || "Web";
 }
 
 export function getBrowserDeviceInfo(
@@ -149,9 +140,7 @@ export function applyBrowserTheme(
   return applyThemePreference(themePreference, {
     root: document.documentElement,
     storage: localStorage,
-    promptDeviceElements: document.querySelectorAll(".prompt-device"),
     promptThemeElements: document.querySelectorAll(".prompt-theme"),
-    deviceLabel: getDeviceLabel(),
     prefersDark: window.matchMedia("(prefers-color-scheme: dark)").matches,
     persist,
   });

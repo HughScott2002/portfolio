@@ -5,7 +5,6 @@ describe("theme preference", () => {
   it("resolves, persists, and updates prompt theme labels through one interface", () => {
     const storedValues = new Map<string, string>();
     const root = { dataset: {} as Record<string, string> };
-    const deviceLabel = { textContent: "" };
     const themeLabel = { textContent: "" };
 
     expect(getStoredThemePreference({ getItem: () => "invalid" })).toBe("system");
@@ -17,15 +16,12 @@ describe("theme preference", () => {
       storage: {
         setItem: (key, value) => storedValues.set(key, value),
       },
-      promptDeviceElements: [deviceLabel],
       promptThemeElements: [themeLabel],
-      deviceLabel: "mac",
       prefersDark: false,
     });
 
     expect(root.dataset.theme).toBe("dark");
     expect(storedValues.get("webshell-theme")).toBe("dark");
-    expect(deviceLabel.textContent).toBe("mac");
     expect(themeLabel.textContent).toBe("dark");
   });
 
@@ -36,17 +32,17 @@ describe("theme preference", () => {
       platform: "Linux x86_64",
       userAgent: iPhoneLikeUserAgent,
       userAgentData: { platform: "Linux" },
-    } as Navigator & { userAgentData: { platform: string } })).toBe("lin");
+    } as Navigator & { userAgentData: { platform: string } })).toBe("Linux");
 
     expect(getDeviceLabel({
       platform: "MacIntel",
       userAgent: iPhoneLikeUserAgent,
       userAgentData: { platform: "macOS" },
-    } as Navigator & { userAgentData: { platform: string } })).toBe("mac");
+    } as Navigator & { userAgentData: { platform: string } })).toBe("macOS");
 
     expect(getDeviceLabel({
       platform: "iPhone",
       userAgent: iPhoneLikeUserAgent,
-    } as Navigator)).toBe("ios");
+    } as Navigator)).toBe("iOS");
   });
 });
