@@ -1335,6 +1335,26 @@ html.is-tutorial-open {
     background-image: url('/wallpaper-night-mobile.webp');
   }
 
+  /* Keep the prompt on the bottom edge, the way a terminal window sits. Short
+     banners then read as room to type, and opening the keyboard does not jump
+     the layout. */
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #bars {
+    flex: 0 0 auto;
+  }
+
+  #terminal {
+    flex: 1 0 auto;
+  }
+
+  #input-line {
+    flex: 0 0 auto;
+  }
+
   .tutorial-backdrop {
     padding: max(var(--spacing-16), env(safe-area-inset-top))
       max(var(--spacing-16), env(safe-area-inset-right))
@@ -1373,7 +1393,11 @@ html.is-tutorial-open {
   }
 
   .banner-contact-list {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-16);
+    row-gap: 0;
+    width: 100%;
   }
 
   .banner-contact-list .banner-row-label,
@@ -1382,11 +1406,15 @@ html.is-tutorial-open {
   }
 
   .banner-contact-list .banner-row-value {
-    grid-column: 1;
+    grid-column: auto;
   }
 
   .banner-contact-list .banner-link-compact {
     display: inline-flex;
+  }
+
+  .terminal-line:has(> br:only-child) {
+    height: var(--spacing-16);
   }
 
   .terminal-detail-row {

@@ -386,10 +386,15 @@ function fitBannerContacts() {
     document.querySelectorAll<HTMLElement>(".banner-contact-list"),
   );
   const terminalContent = document.getElementById("terminal");
+  // Below 560px the stylesheet lays the contacts out itself; these classes only
+  // exist to rescue the wide layout.
+  const compactLayout = window.matchMedia("(max-width: 560px)").matches;
 
   lists.forEach((list) => {
     list.classList.remove("is-stacked");
     list.classList.remove("is-compact");
+
+    if (compactLayout) return;
 
     const availableWidth = terminalContent?.clientWidth ?? list.clientWidth;
     const columnGap = parseFloat(getComputedStyle(list).columnGap) || 0;
