@@ -6,3 +6,10 @@
 - Email and LinkedIn icons are defined directly in `src/shell/icons.ts`.
 
 SVGs are embedded in the page and hidden from assistive technology because each icon has an adjacent text label.
+
+## Prompt OS badges (`public/os/`)
+
+- `tux.png`: [Tux from the Linux Kernel Archives](https://www.kernel.org/theme/images/logos/tux.png), artwork by Larry Ewing. Kept in the project's published PNG format.
+- `windows.svg`: Windows glyph from [Microsoft's Visual Studio Code download page](https://code.visualstudio.com/download), `#dl-win-name`.
+- `apple.svg`: Apple logo from [Apple's home page](https://www.apple.com/), `.globalnav-link-apple`. Used for macOS and iOS, with the platform name as alternative text.
+- `android.svg`: Android robot from the [Android Developers](https://developer.android.com/) SVG favicon. The Android robot is reproduced from work created and shared by Google and used according to terms described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
