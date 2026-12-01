@@ -6,9 +6,9 @@ Deferred work. GitHub Issues are the durable record; this file is the agent-faci
 
 - [ ] Design and test a first screen that works without typing. Issue: #23 (related: #3, #4).
 
-**Next push to `HughScott2002/portfolio` (audit at `fc04d78`):** No open issue was verified complete by the ten local commits. Use `Refs` for partial work, not `Closes`. Recheck the issue bodies against the final diff before publishing; include `Closes #N` only for verified fixes reaching `main`, then confirm their state on GitHub.
+**Push audit at `6310897`:** No open issue was verified complete by the twelve local commits, so none were closed. Use `Refs` for partial work. Include `Closes #N` only for verified fixes reaching `main`, then confirm their state on GitHub.
 
-- #4 needs newcomer comparisons, mobile keyboard and screen-reader evidence, and a decision about its explicit no-modal criterion.
+- #4 now has an optional tour and a clickable project command, but still needs newcomer comparisons, mobile keyboard and screen-reader evidence, and a decision about its explicit no-modal criterion.
 - #6 has local artwork and metadata, but the issue asks for an explicit role keyword and contact information on the card while the layout spec calls for text-free art. Reconcile the criteria and collect live share previews before closing.
 - #7, #16 and #17 remain open: OS artwork does not migrate contact icons to Tabler; the tutorial hover fix does not verify focus contrast across controls; the wallpaper fade does not tokenize motion.
 
