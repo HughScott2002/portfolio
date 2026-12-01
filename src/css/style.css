@@ -110,11 +110,21 @@ body {
   box-sizing: border-box;
   font-weight: 400;
   background: var(--color-bg);
-  background-image: url('/sky-background.webp');
+  background-image: url('/wallpaper-day.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   overflow-x: hidden;
+}
+
+:root[data-theme="dark"] body {
+  background-image: url('/wallpaper-night.webp');
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background-image: url('/wallpaper-night.webp');
+  }
 }
 
 .sr-only {
@@ -1289,7 +1299,11 @@ html.is-tutorial-open {
 
 @media (max-width: 560px) {
   body {
-    background-image: url('/sky-background-mobile.webp');
+    background-image: url('/wallpaper-day-mobile.webp');
+  }
+
+  :root[data-theme="dark"] body {
+    background-image: url('/wallpaper-night-mobile.webp');
   }
 
   .tutorial-backdrop {
@@ -1353,6 +1367,12 @@ html.is-tutorial-open {
 
   .terminal-line:has(> .terminal-detail-row) {
     margin-bottom: var(--spacing-16);
+  }
+}
+
+@media (max-width: 560px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background-image: url('/wallpaper-night-mobile.webp');
   }
 }
 
