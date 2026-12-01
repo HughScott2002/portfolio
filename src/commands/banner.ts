@@ -2,6 +2,7 @@ import command from '../../config.json' assert {type: 'json'};
 import { asciiBlock, bannerContactList, bannerLink, bannerRow, commandHint, commandToken, link, rowLabel } from '../shell/format';
 
 export const BANNER_HINTS = [
+  "<button type='button' class='tour-launcher' data-open-tour>Take a quick tour</button>",
   commandHint(`${commandToken("'help'")} or ${commandToken("'ls'")}`, " for a list of all available commands."),
   commandHint(`${commandToken("'dark'")}, ${commandToken("'light'")}, or ${commandToken("'system'")}`, " to change the theme."),
   commandHint(commandToken("'cv'"), " to download my resume."),

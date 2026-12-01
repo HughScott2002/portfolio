@@ -19,8 +19,6 @@ import {
   isLastTutorialStep,
   nextTutorialStep,
   previousTutorialStep,
-  recordTutorialVisit,
-  shouldShowTutorial,
 } from "./shell/tutorial";
 import {
   applyBrowserTheme,
@@ -55,6 +53,7 @@ let asciiFitFrame = 0;
 let tutorialDialog: HTMLElement | null = null;
 let tutorialStep = 0;
 let tutorialPreviousFocus: HTMLElement | null = null;
+let tutorialDraft = "";
 
 if (PROMPT && ACTIVE_PROMPT) {
   renderPromptUi({ promptTemplate: PROMPT, activePrompt: ACTIVE_PROMPT });
@@ -162,7 +161,7 @@ function renderTutorialStep() {
   image.src = step.image;
   image.alt = step.imageAlt;
   title.textContent = step.title;
-  body.innerHTML = step.body;
+  body.textContent = step.body;
   demo.hidden = !step.command;
   demoCommand.textContent = step.command ?? "";
   pill.textContent = step.actionLabel;
@@ -209,7 +208,8 @@ function onTutorialClick(event: MouseEvent) {
   if (action !== "next") return;
 
   if (isLastTutorialStep(tutorialStep)) {
-    finishTutorial();
+    const command = TUTORIAL_STEPS[tutorialStep].command;
+    if (command) finishTutorial(command);
     return;
   }
 
@@ -251,11 +251,12 @@ function onTutorialKeydown(event: KeyboardEvent) {
   }
 }
 
-function openTutorial() {
+function openTutorial(returnFocus?: HTMLElement) {
   if (tutorialDialog) return;
 
   tutorialStep = 0;
-  tutorialPreviousFocus = document.activeElement as HTMLElement | null;
+  tutorialDraft = USERINPUT.value;
+  tutorialPreviousFocus = returnFocus ?? (document.activeElement as HTMLElement | null);
 
   const backdrop = document.createElement("div");
   backdrop.id = "tutorial";
@@ -282,7 +283,6 @@ function closeTutorial() {
   const dialog = tutorialDialog;
   if (!dialog) return;
 
-  recordTutorialVisit(localStorage);
   tutorialDialog = null;
   dialog.removeEventListener("click", onTutorialClick);
   document.removeEventListener("keydown", onTutorialKeydown);
@@ -297,10 +297,13 @@ function closeTutorial() {
   });
 }
 
-function finishTutorial() {
+function finishTutorial(command: string) {
+  const draft = tutorialDraft;
   closeTutorial();
-  USERINPUT.value = "help";
+  USERINPUT.value = command;
   enterKey();
+  USERINPUT.value = draft;
+  syncCommandInput();
   USERINPUT.focus({ preventScroll: true });
 }
 
@@ -761,12 +764,6 @@ const initEventListeners = () => {
 
   writeLines(runCommand("banner", createCommandContext()).lines);
 
-  const now = Date.now();
-  if (shouldShowTutorial(localStorage, { now, dev: import.meta.env.DEV })) {
-    window.setTimeout(openTutorial, 260);
-  }
-  recordTutorialVisit(localStorage, now);
-
   USERINPUT.addEventListener("keypress", userInputHandler);
   USERINPUT.addEventListener("keydown", userInputHandler);
   USERINPUT.addEventListener("input", syncCommandInput);
@@ -780,8 +777,14 @@ const initEventListeners = () => {
     if (autocompleteSuffix(USERINPUT.value)) completeCommand();
   });
 
-  window.addEventListener("click", () => {
-    if (tutorialDialog) return;
+  window.addEventListener("click", (event) => {
+    if (tutorialDialog || !(event.target instanceof Element) || event.target.closest("#tutorial")) return;
+    const launcher = event.target.closest<HTMLButtonElement>("[data-open-tour]");
+    if (launcher) {
+      launcher.focus();
+      openTutorial(launcher);
+      return;
+    }
     USERINPUT.focus();
   });
 

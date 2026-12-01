@@ -681,6 +681,7 @@ html.is-tutorial-open {
 }
 
 .tutorial-card[data-variant="welcome"] {
+  min-height: min(427px, calc(100dvh - 2 * var(--page-pad)));
   background: hsl(0 0% 0%);
 }
 
@@ -1003,7 +1004,7 @@ html.is-tutorial-open {
   outline: none;
 }
 
-.tutorial-button:focus-visible:not(:hover) .tutorial-button-pill {
+.tutorial-button:focus-visible .tutorial-button-pill {
   outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
@@ -1014,7 +1015,7 @@ html.is-tutorial-open {
   justify-content: center;
 }
 
-/* GO: white 46x28 pill with source blue text, 44px tall target. */
+/* Next: white pill inside a 44px tall target. */
 .tutorial-card[data-variant="welcome"] .tutorial-button {
   margin-block: -8px;
 }
@@ -1031,7 +1032,7 @@ html.is-tutorial-open {
   line-height: 20px;
 }
 
-/* Try it!: source 70x30 blue pill, 44px tall target. */
+/* View projects: blue pill inside a 44px tall target. */
 .tutorial-card[data-variant="intro"] .tutorial-button {
   margin-block: -7px;
 }
@@ -1053,6 +1054,17 @@ html.is-tutorial-open {
 
 .tutorial-card[data-variant="welcome"] .tutorial-button:hover .tutorial-button-pill {
   filter: brightness(0.94);
+}
+
+.tour-launcher {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .prompt-entry {

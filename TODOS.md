@@ -4,6 +4,8 @@ Deferred work. GitHub Issues are the durable record; this file is the agent-faci
 
 ## Portfolio
 
+- [ ] Design and test a first screen that works without typing. Issue: #23 (related: #3, #4).
+
 **Next push to `HughScott2002/portfolio` (audit at `fc04d78`):** No open issue was verified complete by the ten local commits. Use `Refs` for partial work, not `Closes`. Recheck the issue bodies against the final diff before publishing; include `Closes #N` only for verified fixes reaching `main`, then confirm their state on GitHub.
 
 - #4 needs newcomer comparisons, mobile keyboard and screen-reader evidence, and a decision about its explicit no-modal criterion.
